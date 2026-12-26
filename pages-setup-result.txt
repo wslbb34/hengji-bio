@@ -1,0 +1,35 @@
+== GET /pages ==
+{
+  "url": "https://api.github.com/repos/wslbb34/hengji-bio/pages",
+  "status": "errored",
+  "cname": null,
+  "custom_404": false,
+  "html_url": "https://wslbb34.github.io/hengji-bio/",
+  "build_type": "legacy",
+  "source": {
+    "branch": "gh-pages",
+    "path": "/"
+  },
+  "public": true,
+  "protected_domain_state": null,
+  "pending_domain_unverified_at": null,
+  "https_enforced": true
+}
+
+HTTP 200
+== POST /pages (legacy gh-pages) ==
+{
+  "message": "Resource not accessible by integration",
+  "documentation_url": "https://docs.github.com/rest/pages/pages#create-a-apiname-pages-site",
+  "status": "403"
+}
+
+HTTP 403
+== PUT /pages (cname) ==
+{
+  "message": "Resource not accessible by integration",
+  "documentation_url": "https://docs.github.com/rest/pages/pages#update-information-about-a-apiname-pages-site",
+  "status": "403"
+}
+
+HTTP 403
