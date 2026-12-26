@@ -1,1 +1,1000 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>衡济生物</title></head><body><h1>衡济生物</h1><p>站点部署准备中……</p></body></html>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280">
+<title>贵阳衡济生物科技有限公司</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+:root{
+  --blue:#2859a6;
+  --blue-2:#1f4c93;
+  --blue-deep:#163a73;
+  --blue-dark:#10294f;
+  --pill:#2f5fa9;
+  --ice:#eef4fd;
+  --ice-2:#f7faff;
+  --ink:#3f3f3f;
+  --muted:#6c7a8c;
+  --line:#e1e8f1;
+  --serif:"Noto Serif SC","Source Han Serif SC","STZhongsong","Songti SC","SimSun",serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:var(--sans);color:var(--ink);background:#fff;font-size:14px;line-height:1.75;min-width:1240px;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--blue)}
+img{max-width:100%}
+.wrap{width:1232px;max-width:calc(100% - 64px);margin:0 auto}
+.hidden{display:none!important}
+
+/* ============ 顶部导航 ============ */
+.site-header{
+  --logo-bg:#fff;--logo-mark:#2859a6;--hdr-fg:#fff;
+  position:fixed;left:0;right:0;top:0;z-index:90;height:92px;color:var(--hdr-fg);
+  background:transparent;transition:background .35s ease,height .35s ease,box-shadow .35s ease,color .35s ease;
+}
+.site-header .wrap{width:min(1380px,calc(100% - 64px));max-width:none;height:100%;display:flex;align-items:center;gap:28px}
+.site-header.scrolled,body[data-view]:not([data-view="home"]) .site-header{
+  --logo-bg:#2859a6;--logo-mark:#fff;--hdr-fg:#1c3966;
+  height:80px;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);
+  box-shadow:0 8px 30px rgba(18,45,92,.09);border-bottom:1px solid rgba(40,89,166,.08);
+}
+.logo{display:flex;align-items:center;gap:12px;cursor:pointer;color:inherit;flex:none}
+.logo:hover{color:inherit}
+.logo-mark{display:block;width:44px;height:44px;flex:none}
+.logo-mark svg{display:block;width:100%;height:100%}
+.logo-text{display:flex;flex-direction:column;line-height:1.15}
+.logo .name{font-size:22px;font-weight:700;letter-spacing:2px;color:inherit;font-family:var(--sans)}
+.logo .en{font-size:9px;letter-spacing:1.55px;margin-top:4px;color:inherit;opacity:.72;font-weight:500}
+nav.main{display:flex;align-items:center;gap:4px;margin-left:auto}
+nav.main a{position:relative;display:block;padding:10px 23px;font-size:15px;font-weight:500;letter-spacing:.6px;color:inherit;cursor:pointer;opacity:.92;transition:opacity .2s ease}
+nav.main a:hover{opacity:1}
+nav.main a.active{opacity:1;font-weight:600}
+nav.main a.active:after{content:"";position:absolute;left:50%;bottom:-3px;width:18px;height:2px;border-radius:2px;background:currentColor;transform:translateX(-50%);opacity:.85}
+.head-stock{display:flex;align-items:center;gap:8px;margin-left:14px;padding-left:22px;border-left:1px solid currentColor;border-left-color:rgba(255,255,255,.3);font-size:12px;letter-spacing:.5px;opacity:.82;white-space:nowrap}
+.site-header.scrolled .head-stock,body[data-view]:not([data-view="home"]) .site-header .head-stock{border-left-color:rgba(40,89,166,.22)}
+.head-stock b{font-weight:600;letter-spacing:1px}
+
+/* ============ 通用按钮 ============ */
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:12px 30px;font-family:var(--sans);font-size:14.5px;font-weight:600;letter-spacing:.5px;line-height:1.2;cursor:pointer;white-space:nowrap;transition:transform .22s ease,background .22s ease,color .22s ease,box-shadow .22s ease;border:0}
+.pill-blue{background:var(--pill);color:#fff;box-shadow:0 10px 24px rgba(40,89,166,.24)}
+.pill-blue:hover{background:var(--blue-2);color:#fff;transform:translateY(-2px)}
+.pill-white{background:#fff;color:#24549f;box-shadow:0 10px 26px rgba(8,28,62,.18)}
+.pill-white:hover{background:#eaf2ff;color:#1b4182;transform:translateY(-2px)}
+.pill-ghost{border:1px solid rgba(255,255,255,.55);color:#fff;background:rgba(255,255,255,.07);backdrop-filter:blur(6px)}
+.pill-ghost:hover{background:rgba(255,255,255,.17);color:#fff;transform:translateY(-2px)}
+.pill-outline{border:1.5px solid var(--blue);color:var(--blue);background:transparent}
+.pill-outline:hover{background:var(--blue);color:#fff;transform:translateY(-2px)}
+.play-ico{font-size:10px;display:inline-block;transform:translateY(-.5px)}
+
+/* ============ 首页 Hero ============ */
+.hero{position:relative;height:clamp(720px,86vh,860px);min-height:720px;background:#0b2444 url(assets/company/hero.jpg) center/cover no-repeat;color:#fff;overflow:hidden;display:flex;align-items:center}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,25,53,.93) 0%,rgba(11,38,80,.78) 36%,rgba(17,52,102,.36) 68%,rgba(9,30,62,.55) 100%),linear-gradient(180deg,rgba(5,19,42,.55) 0%,rgba(8,28,58,.08) 36%,rgba(7,25,54,.68) 100%)}
+.hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:180px;background:linear-gradient(180deg,rgba(7,25,54,0),rgba(7,25,54,.55))}
+.hero .wrap{position:relative;z-index:2;width:min(1232px,calc(100% - 96px));padding-top:38px}
+.hero-display{font-family:var(--serif);font-weight:700;font-size:116px;line-height:1.14;letter-spacing:10px;margin:0;color:#fff;text-shadow:0 8px 36px rgba(5,20,44,.32);animation:heroIn 1s cubic-bezier(.2,.7,.2,1) both}
+.hero-display .l1{display:block;margin-left:8%}
+.hero-display .l2{display:block;margin-left:43%}
+.hero-sub{max-width:880px;margin:44px auto 0;text-align:center;animation:heroIn 1s .18s cubic-bezier(.2,.7,.2,1) both}
+.hero-sub p{margin:0 auto;font-size:16.5px;line-height:1.9;color:#e2edfc;letter-spacing:.4px;font-weight:300}
+.hero-actions{display:flex;justify-content:center;gap:14px;margin-top:30px}
+.hero-scroll{position:absolute;z-index:2;left:50%;bottom:26px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-size:10px;letter-spacing:3px;color:rgba(255,255,255,.72);font-family:Arial,sans-serif}
+.hero-scroll span{display:block;width:1px;height:30px;background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,0))}
+@keyframes heroIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+
+/* ============ 使命 ============ */
+.culture{padding:118px 0 100px;background:#fff}
+.culture h2{font-family:var(--serif);font-size:58px;line-height:1.28;color:var(--blue);font-weight:700;letter-spacing:2px;margin:0 0 28px}
+.culture p{font-size:22px;line-height:1.88;color:#484848;margin:0;max-width:1120px;letter-spacing:.3px;font-weight:400}
+
+/* ============ 蓝色品牌数字带 ============ */
+.brand-band{position:relative;padding:112px 0 96px;background:#1b4587 url(assets/company/molecule.jpg) center/cover no-repeat;color:#fff;overflow:hidden}
+.brand-band:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 34%,rgba(44,96,180,.28) 0%,rgba(27,71,143,.76) 58%,rgba(17,48,106,.93) 100%)}
+.brand-band:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,46,102,.28),rgba(18,52,114,.12) 45%,rgba(14,42,96,.5))}
+.brand-band .wrap{position:relative;z-index:2;text-align:center}
+.brand-band h2{font-family:var(--serif);font-size:62px;line-height:1.3;font-weight:700;letter-spacing:5px;margin:0 0 22px;color:#fff}
+.band-sub{max-width:960px;margin:0 auto;font-size:22px;line-height:1.8;color:#edf4ff;letter-spacing:.6px;font-weight:400}
+.brand-band .pill{margin-top:36px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:72px;text-align:left}
+.stat-card{min-height:206px;padding:30px 28px 28px;border-radius:16px;background:linear-gradient(160deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,.09) 58%,rgba(255,255,255,.05) 100%);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(12px);display:flex;flex-direction:column}
+.stat-label{font-size:15px;color:rgba(236,244,255,.88);letter-spacing:.6px}
+.stat-num{margin:20px 0 20px;font-family:var(--serif);font-weight:700;color:#fff;line-height:1;display:flex;align-items:baseline}
+.stat-num b{font-size:56px;font-weight:700;letter-spacing:1px}
+.stat-num i{font-style:normal;font-family:var(--sans);font-size:18px;font-weight:400;margin-left:7px;opacity:.9}
+.stat-cap{margin-top:auto;font-size:14.5px;line-height:1.65;color:rgba(236,244,255,.86)}
+.band-note{margin-top:26px;text-align:left;font-size:12.5px;color:rgba(224,236,255,.72)}
+
+/* ============ 通用标题 ============ */
+.sec-head{margin-bottom:52px}
+.sec-head h2{font-family:var(--serif);font-size:58px;line-height:1.25;color:var(--blue);font-weight:700;letter-spacing:2px;margin:0 0 18px}
+.sec-head p{font-size:18px;line-height:1.85;color:#555;max-width:800px;margin:0}
+.sec-head.row{display:flex;align-items:flex-end;justify-content:space-between;gap:48px}
+.sec-head.row p{margin-bottom:4px}
+.sec-meta{font-size:13px;color:#6c82a3;letter-spacing:1px;white-space:nowrap;padding-bottom:8px}
+
+/* ============ 研发与质量 ============ */
+.showcase{padding:112px 0 98px;background:#fff}
+.feature-row{display:grid;grid-template-columns:560px minmax(0,1fr);gap:82px;align-items:center;margin-top:24px}
+.feature-row + .feature-row{margin-top:96px}
+.feature-row.reverse{grid-template-columns:minmax(0,1fr) 560px}
+.feature-media{margin:0;border-radius:56px;overflow:hidden;aspect-ratio:560/520;background:#dfe9f6;box-shadow:0 28px 64px rgba(24,64,128,.13)}
+.feature-media img{display:block;width:100%;height:100%;object-fit:cover}
+.feature-text .tag{display:inline-block;background:#e6effc;color:var(--blue);font-size:12.5px;font-weight:600;letter-spacing:1.6px;padding:5px 15px;border-radius:999px;margin-bottom:20px}
+.feature-text h3{font-family:var(--serif);font-size:38px;line-height:1.36;color:var(--blue);margin:0 0 18px;font-weight:700;letter-spacing:1px}
+.feature-text p{font-size:16.5px;line-height:1.95;color:#4b5565;margin:0 0 30px;max-width:520px}
+
+/* ============ 产品介绍片 ============ */
+.promo-section{padding:102px 0 108px;background:linear-gradient(180deg,#f4f8fe 0%,#e9f2fc 100%)}
+.promo-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:32px;align-items:stretch}
+.promo-player{background:#0a2233;border-radius:26px;overflow:hidden;box-shadow:0 26px 60px rgba(18,50,104,.22);position:relative}
+.promo-player:after{content:"";position:absolute;inset:0;border-radius:26px;border:1px solid rgba(255,255,255,.28);pointer-events:none}
+.promo-player video{display:block;width:100%;height:100%;aspect-ratio:16/9;background:#061722;object-fit:cover}
+.promo-side{background:#fff;border:1px solid #d8e4f4;border-radius:24px;padding:26px 28px 22px;display:flex;flex-direction:column;box-shadow:0 16px 38px rgba(24,64,128,.07)}
+.promo-side h3{margin:0 0 6px;font-family:var(--serif);font-size:26px;color:var(--blue);font-weight:700;letter-spacing:.5px;line-height:1.3}
+.promo-side .sub{font-size:12.5px;color:#667c99;line-height:1.65;margin-bottom:10px}
+.promo-side p{font-size:13px;line-height:1.78;color:#4e5e73;margin:0}
+.promo-facts{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 12px}
+.promo-facts span{font-size:11px;color:#2d5a9f;background:#edf4fe;border:1px solid #d5e3f7;border-radius:999px;padding:3px 10px}
+.promo-chapters{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:0;font-size:12.5px;color:#40536d}
+.promo-chapters li{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px dotted #dbe5f2}
+.promo-chapters li:last-child{border-bottom:0}
+.promo-chapters b{color:var(--blue);font-weight:700;font-size:11px;letter-spacing:.5px;font-family:Arial,sans-serif}
+.promo-side .note{margin-top:auto;padding-top:11px;border-top:1px solid #e2eaf5;color:#7c8ca3;font-size:11.5px;line-height:1.7}
+
+/* ============ 核心领域 ============ */
+.fields{padding:112px 0 102px;background:#fff}
+.field-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.field-card{display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:#edf4fd;text-decoration:none;color:inherit;transition:transform .3s ease,box-shadow .3s ease;box-shadow:0 12px 28px rgba(29,67,133,.07)}
+.field-card:hover{transform:translateY(-6px);box-shadow:0 24px 48px rgba(29,67,133,.16);color:inherit}
+.field-img{position:relative;height:228px;overflow:hidden;background:#c9d9ee}
+.field-img img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.68) contrast(.96);transition:transform .65s ease}
+.field-img:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,89,166,.3) 0%,rgba(32,74,146,.5) 100%);mix-blend-mode:multiply}
+.field-card:hover .field-img img{transform:scale(1.055)}
+.field-bd{padding:22px 22px 26px;flex:1;background:linear-gradient(180deg,#d7e5fa 0%,#edf4fd 62%,#f6f9fe 100%)}
+.field-bd h3{font-family:var(--serif);font-size:24px;color:var(--blue);margin:0 0 10px;font-weight:700;letter-spacing:.5px;line-height:1.35}
+.field-bd p{font-size:13px;line-height:1.78;color:#50607a;margin:0}
+
+/* ============ 焦点新闻 ============ */
+.news-band{padding:106px 0 96px;background:linear-gradient(180deg,#eef4fd 0%,#f6fafe 64%,#fff 100%)}
+.news-list{border-top:1px solid #cddcf0}
+.news-row{display:grid;grid-template-columns:118px minmax(0,1fr) 248px;gap:30px;align-items:center;padding:28px 0;border-bottom:1px solid #c9d8ec;cursor:pointer;text-decoration:none;color:inherit;transition:padding .25s ease}
+.news-row:hover{color:inherit}
+.news-row:hover .news-main h3{color:var(--blue-2)}
+.news-date{font-size:16px;color:#425167;letter-spacing:.4px;font-variant-numeric:tabular-nums}
+.news-cat{display:inline-block;background:var(--pill);color:#fff;font-size:12px;line-height:1;border-radius:999px;padding:5px 13px;letter-spacing:.6px;font-weight:500}
+.news-main h3{font-family:var(--serif);font-size:27px;line-height:1.45;color:var(--blue);font-weight:700;margin:11px 0 8px;letter-spacing:.4px;transition:color .2s ease}
+.news-main p{margin:0;font-size:13.5px;line-height:1.72;color:#64748b;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.news-thumb{position:relative;height:138px;border-radius:14px;overflow:hidden;background-size:cover;background-position:center;flex:none}
+.news-thumb:before{content:"";position:absolute;inset:0;background:linear-gradient(112deg,rgba(24,63,133,.94) 0%,rgba(40,89,166,.78) 48%,rgba(68,124,203,.4) 100%)}
+.news-thumb:after{content:"";position:absolute;right:-26px;top:-26px;width:120px;height:120px;border:1px solid rgba(255,255,255,.22);border-radius:50%;box-shadow:0 0 0 18px rgba(255,255,255,.06)}
+.news-thumb span{position:absolute;left:24px;top:50%;transform:translateY(-50%);z-index:2;font-family:var(--serif);font-weight:700;font-size:27px;color:#fff;letter-spacing:2px;line-height:1.25;text-shadow:0 2px 12px rgba(12,38,92,.3)}
+.t0{background-image:url(assets/company/hq.jpg)}
+.t1{background-image:url(assets/company/lab.jpg)}
+.t2{background-image:url(assets/company/operating.jpg)}
+.t3{background-image:url(assets/company/review.jpg)}
+.t4{background-image:url(assets/company/conference.jpg)}
+.t5{background-image:url(assets/company/production.jpg)}
+/* 实习生招募小广告 */
+.intern-ad{position:relative;display:grid;grid-template-columns:112px minmax(0,1fr) auto auto;align-items:center;gap:26px;margin-top:34px;padding:24px 30px;border-radius:18px;overflow:hidden;color:#fff;background:linear-gradient(108deg,#173f80 0%,#2859a6 58%,#3a73c4 100%);box-shadow:0 18px 38px rgba(24,60,130,.18);transition:transform .25s ease,box-shadow .25s ease}
+.intern-ad:hover{color:#fff;transform:translateY(-3px);box-shadow:0 24px 46px rgba(24,60,130,.26)}
+.intern-ad:before{content:"";position:absolute;right:-70px;top:-90px;width:250px;height:250px;border:1px solid rgba(255,255,255,.15);border-radius:50%;box-shadow:0 0 0 32px rgba(255,255,255,.045),0 0 0 68px rgba(255,255,255,.03);pointer-events:none}
+.intern-mark{padding-right:22px;border-right:1px solid rgba(255,255,255,.24);position:relative;z-index:1}
+.intern-mark em{display:inline-block;font-style:normal;background:#ffd166;color:#143469;font-size:10.5px;font-weight:700;letter-spacing:1.6px;line-height:1.5;padding:2px 8px;border-radius:4px;margin-bottom:6px}
+.intern-mark strong{display:block;font-family:var(--serif);font-size:25px;font-weight:700;letter-spacing:2px;line-height:1.2;white-space:nowrap}
+.intern-copy{position:relative;z-index:1;min-width:0}
+.intern-copy h3{font-family:var(--serif);font-size:24px;font-weight:700;letter-spacing:.8px;line-height:1.35;margin:0 0 5px;color:#fff}
+.intern-copy p{margin:0;font-size:13px;line-height:1.7;color:rgba(224,236,255,.84);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.intern-roles{display:flex;gap:8px;position:relative;z-index:1}
+.intern-roles span{font-size:12px;line-height:1.4;padding:5px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);white-space:nowrap}
+.intern-go{position:relative;z-index:1;display:inline-flex;align-items:center;gap:6px;background:#fff;color:#22509a;border-radius:999px;padding:11px 20px;font-size:13.5px;font-weight:700;letter-spacing:.4px;line-height:1.2;white-space:nowrap;box-shadow:0 8px 18px rgba(9,30,70,.22);transition:transform .22s ease,background .22s ease}
+.intern-go i{font-style:normal;font-size:12px;transition:transform .22s ease}
+.intern-ad:hover .intern-go{background:#eaf2ff}
+.intern-ad:hover .intern-go i{transform:translateX(3px)}
+
+/* ============ 研发体系 ============ */
+.system{padding:104px 0 118px;background:#fff}
+.system-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.system-tile{border-radius:18px;padding:36px 28px 32px;min-height:270px;display:flex;flex-direction:column;background:linear-gradient(135deg,#cbdcf6 0%,#eaf2fc 52%,#d5e4f9 100%);border:1px solid #d2e1f6;transition:transform .3s ease,box-shadow .3s ease}
+.system-tile:hover{transform:translateY(-5px);box-shadow:0 20px 44px rgba(30,72,142,.12)}
+.system-tile h3{font-family:var(--serif);font-size:32px;line-height:1.35;color:#1f4c97;font-weight:700;margin:0 0 24px;letter-spacing:1px}
+.system-tile p{font-size:13.5px;line-height:1.8;color:#4a5d7d;margin:auto 0 0}
+
+/* ============ 子页面 ============ */
+.page-hero{position:relative;height:372px;padding-top:96px;color:#fff;overflow:hidden;background:#1b4587;display:flex;align-items:flex-end}
+.page-hero:before{content:"";position:absolute;inset:0;background:url(assets/company/molecule.jpg) center 42%/cover no-repeat;opacity:.55}
+.page-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(18,50,108,.95) 0%,rgba(31,77,153,.82) 46%,rgba(45,98,178,.55) 100%)}
+.page-hero.contact:before{background-image:url(assets/company/hero.jpg);background-position:center 38%}
+.page-hero .wrap{position:relative;z-index:2;padding-bottom:46px}
+.breadcrumb{font-size:13px;color:rgba(224,236,255,.78);margin-bottom:16px;letter-spacing:.5px}
+.breadcrumb a{cursor:pointer;color:rgba(255,255,255,.9)}
+.breadcrumb a:hover{color:#fff;text-decoration:underline}
+.breadcrumb span{margin:0 8px;opacity:.6}
+.page-hero h1{font-family:var(--serif);font-size:54px;line-height:1.25;font-weight:700;letter-spacing:4px;margin:0 0 12px;color:#fff}
+.page-hero p{margin:0;font-size:16px;line-height:1.7;color:rgba(236,244,255,.88);letter-spacing:.5px}
+.page-body{padding:86px 0 112px;background:#fff}
+.page-body.alt{background:linear-gradient(180deg,#f4f8fe 0%,#fff 62%)}
+.two-col{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:76px;align-items:start}
+.prose>p{font-size:16px;line-height:1.95;color:#465264;margin:0 0 18px}
+.prose>p:first-of-type{font-size:19px;line-height:1.92;color:#293950;margin-bottom:24px}
+.prose h3{font-family:var(--serif);font-size:30px;color:var(--blue);margin:42px 0 14px;font-weight:700;letter-spacing:1px;line-height:1.4}
+.prose h3:first-child{margin-top:0}
+.side-box{border:1px solid #d8e4f4;background:linear-gradient(160deg,#eff5fe 0%,#f9fbff 100%);border-radius:20px;padding:25px 27px;margin-bottom:22px;box-shadow:0 12px 30px rgba(32,72,136,.05)}
+.side-box h4{margin:0 0 12px;font-family:var(--serif);font-size:21px;color:var(--blue);font-weight:700;letter-spacing:.5px}
+.side-box .bd{padding:0;font-size:14px;color:#4e5f77;line-height:1.95}
+.side-box a{color:var(--blue);font-weight:600;cursor:pointer}
+.side-box a:hover{color:var(--blue-2);text-decoration:underline}
+.about-photo{margin:0 0 64px;border-radius:32px;overflow:hidden;position:relative;background:#dce7f6;box-shadow:0 22px 54px rgba(24,64,128,.12)}
+.about-photo img{display:block;width:100%;height:350px;object-fit:cover}
+.about-photo figcaption{position:absolute;left:26px;bottom:22px;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);color:#28456f;font-size:12.5px;padding:7px 16px;border-radius:999px;letter-spacing:.4px}
+
+/* 研发管线 */
+.stack{display:flex;flex-direction:column;gap:18px}
+.pipe-card{border:1px solid #dbe6f4;border-radius:20px;padding:28px 32px;background:#fff;display:grid;grid-template-columns:230px minmax(0,1fr) 150px;gap:28px;align-items:center;box-shadow:0 12px 30px rgba(26,64,128,.05);transition:transform .25s ease,box-shadow .25s ease}
+.pipe-card:hover{transform:translateY(-3px);box-shadow:0 20px 42px rgba(26,64,128,.1)}
+.pipe-card h3{margin:0 0 5px;font-family:var(--serif);font-size:25px;color:var(--blue);font-weight:700;letter-spacing:.4px}
+.pipe-card .tgt{font-size:13.5px;color:#6e7e93}
+.pipe-card p{margin:0;font-size:14.5px;color:#4c5b6f;line-height:1.8}
+.badge{display:inline-block;font-size:12.5px;padding:6px 14px;border-radius:999px;border:1px solid #c9dbf4;color:#2859a6;background:#edf4fe;font-weight:600;white-space:nowrap}
+.badge.stop{color:#95503f;border-color:#e9cfc7;background:#fbf2ef}
+.badge.done{color:#1f6a63;border-color:#bfe0dd;background:#f0fbfa}
+.table-card{margin-top:32px;border:1px solid #dbe6f4;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 12px 30px rgba(26,64,128,.05)}
+table.g-table{width:100%;border-collapse:collapse;font-size:14px;margin:0}
+table.g-table th{background:#eaf2fd;color:#24477f;text-align:left;padding:15px 20px;border:0;border-bottom:1px solid #d3e1f4;font-weight:600;letter-spacing:.4px}
+table.g-table td{padding:15px 20px;border:0;border-bottom:1px solid #e7eef8;color:#415068;vertical-align:top}
+table.g-table tbody tr:last-child td{border-bottom:0}
+table.g-table tr:nth-child(even) td{background:#fafcff}
+
+/* 新闻列表页 & 详情 */
+.news-list-page .news-row{grid-template-columns:minmax(0,1fr) 186px;gap:24px;padding:24px 0}
+.news-list-page .news-row:first-child{border-top:1px solid #cddcf0}
+.news-list-page .news-main h3{font-size:24px;margin:10px 0 8px}
+.news-list-page .news-meta{display:flex;align-items:center;gap:14px}
+.news-list-page .news-thumb{height:118px}
+.news-list-page .news-thumb span{left:18px;font-size:22px}
+.back-link{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;color:var(--blue);border:1px solid #cfdff3;border-radius:999px;padding:8px 18px;margin-bottom:30px;cursor:pointer;background:#f5f9ff;transition:background .2s ease}
+.back-link:hover{background:#e6f0fd;color:var(--blue-2)}
+.article-title{font-family:var(--serif);font-size:40px;line-height:1.42;color:var(--blue);margin:0 0 16px;font-weight:700;letter-spacing:.5px}
+.article-meta{font-size:13px;color:#7a8a9f;margin-bottom:30px;padding-bottom:20px;border-bottom:1px solid #dbe6f3}
+.article-body p{font-size:16px;line-height:2.05;margin:0 0 18px;color:#33404f;text-indent:2em}
+.article-body p.noindent{text-indent:0;background:#f3f8fe;border-left:3px solid var(--blue);border-radius:0 10px 10px 0;padding:16px 20px;color:#314666}
+.article-body h3{font-family:var(--serif);font-size:22px;margin:30px 0 12px;color:var(--blue);text-indent:0;font-weight:700}
+.article-body .sign{margin-top:34px;text-align:right;line-height:2;text-indent:0;color:#445268}
+.doc-box{border:1px solid var(--line);background:#fbfcfd;padding:20px 26px;margin:20px 0;border-radius:14px}
+.doc-box p{text-indent:0;margin:0 0 8px;font-size:14px}
+#newsDetailView{max-width:860px;margin:0 auto}
+
+/* 联系我们（线索链关键区，结构与文案保持不变） */
+.visit-head{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid #d8e4f3;padding-bottom:16px;margin:0 0 28px}
+.visit-head h2{margin:0;font-family:var(--serif);font-size:34px;color:var(--blue);letter-spacing:1px;font-weight:700}
+.visit-head span{font-size:13px;color:#7e90a8}
+.visit-grid{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:28px;margin:0 0 52px;align-items:stretch}
+.visit-map{position:relative;display:block;height:472px;border-radius:24px;border:1px solid #cfdff3;background:#e8eff8;overflow:hidden;cursor:pointer;box-shadow:0 20px 46px rgba(22,60,122,.12)}
+.visit-map>svg{position:absolute;inset:0;width:100%;height:100%;display:block;transition:transform .7s ease}
+.visit-map:hover>svg{transform:scale(1.025)}
+.visit-map .map-search{position:absolute;left:18px;top:16px;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.95);border:1px solid #d3e0f2;border-radius:999px;padding:8px 15px;font-size:12.5px;color:#2b4669;box-shadow:0 4px 14px rgba(20,50,100,.12)}
+.visit-map .map-search i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 3px rgba(40,89,166,.18)}
+.visit-map .map-legend{position:absolute;left:18px;bottom:16px;font-size:11px;color:#627b9b;background:rgba(255,255,255,.86);padding:4px 10px;border:1px solid rgba(206,220,240,.9);border-radius:6px}
+.visit-map .map-cta{position:absolute;right:18px;bottom:16px;display:flex;align-items:center;gap:7px;background:var(--blue);color:#fff;font-size:13px;padding:10px 17px;border-radius:999px;border:1px solid rgba(255,255,255,.18);box-shadow:0 8px 20px rgba(16,48,104,.32);transition:background .18s ease,transform .18s ease}
+.visit-map:hover .map-cta{background:var(--blue-2);transform:translateY(-1px)}
+.visit-map .map-pin-label{position:absolute;left:61%;top:47%;transform:translate(12px,-50%);background:#fff;border:1px solid #cddff5;border-radius:10px;padding:9px 14px;font-size:12px;line-height:1.55;color:#263f5f;box-shadow:0 8px 20px rgba(17,52,102,.18);white-space:nowrap}
+.visit-map .map-pin-label b{display:block;color:#1e3f73;font-size:13px;letter-spacing:.3px}
+.visit-map .map-pin-label span{color:#7a8fa8;font-size:11px}
+.visit-card{border:1px solid #d7e4f4;background:linear-gradient(165deg,#f2f7fe 0%,#fff 62%);border-radius:24px;padding:26px 28px 24px;display:flex;flex-direction:column;min-height:472px;box-shadow:0 18px 42px rgba(22,60,122,.08)}
+.visit-card .station{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#5d7798;border-bottom:1px dotted #cfdcf0;padding-bottom:12px}
+.visit-card .station b{color:var(--blue);font-size:15px;letter-spacing:.5px;font-family:var(--serif)}
+.visit-card .station em{font-style:normal;color:#1f6a63;font-size:11px;background:#edf8f6;border:1px solid #c9e6e2;padding:2px 8px;border-radius:999px}
+.visit-weather{display:flex;align-items:center;gap:15px;padding:18px 0 14px}
+.visit-weather svg{width:58px;height:58px;flex:none;display:block}
+.visit-weather .temp{font-size:38px;line-height:1;color:#1e4486;font-weight:700;letter-spacing:-1px}
+.visit-weather .desc{font-size:13px;color:#4f6684;margin-top:5px}
+.visit-weather .meta{font-size:11.5px;color:#8496ae;margin-top:3px}
+.visit-weather .cond{margin-left:auto;text-align:right;font-size:12px;line-height:1.9;color:#58708f}
+.visit-facts{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid #d9e5f4;border-left:1px solid #d9e5f4;border-radius:12px;overflow:hidden;margin:2px 0 14px}
+.visit-facts div{border-right:1px solid #d9e5f4;border-bottom:1px solid #d9e5f4;padding:9px 11px;background:#fff}
+.visit-facts small{display:block;font-size:10.5px;color:#8193ab;letter-spacing:.4px;margin-bottom:2px}
+.visit-facts b{font-size:12.5px;color:#284468;font-weight:600}
+.visit-card .addr{font-size:12.5px;line-height:1.85;color:#5c7190;margin:0 0 15px}
+.visit-card .addr b{color:#284468}
+.visit-cta{display:block;text-align:center;background:linear-gradient(120deg,#2f5fa9 0%,#2850a0 100%);color:#fff;font-size:14.5px;font-weight:600;padding:12px 16px;margin-top:auto;letter-spacing:.5px;border-radius:18px;box-shadow:0 10px 22px rgba(40,89,166,.24);transition:background .18s ease,transform .18s ease}
+.visit-cta:hover{background:linear-gradient(120deg,#27539a 0%,#1f448d 100%);color:#fff;transform:translateY(-1px)}
+.visit-cta small{display:block;font-size:10.5px;font-weight:400;color:rgba(233,246,247,.78);margin-top:3px;letter-spacing:.2px}
+.contact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.contact-card{border:1px solid #dbe6f4;border-radius:20px;padding:24px 26px;background:linear-gradient(160deg,#f4f8fe 0%,#fff 80%);box-shadow:0 12px 30px rgba(24,64,128,.05)}
+.contact-card h3{margin:0 0 12px;font-family:var(--serif);font-size:22px;color:var(--blue);font-weight:700;letter-spacing:.5px}
+.contact-card p{margin:0 0 6px;color:#516278;font-size:14px;line-height:1.75}
+
+/* ============ 页脚 ============ */
+.site-footer{background:#10294f;color:#b6c7e2;font-size:13.5px;line-height:1.9;padding:68px 0 26px}
+.foot-top{display:grid;grid-template-columns:1.45fr .75fr 1.05fr .8fr;gap:48px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.13)}
+.foot-brand .logo{--logo-bg:#fff;--logo-mark:#1a3f7c;color:#fff;margin-bottom:18px}
+.foot-brand p{margin:0;color:#9fb4d3;max-width:340px;font-size:13px;line-height:1.9}
+.foot-col h5{font-size:14px;color:#fff;margin:0 0 14px;font-weight:600;letter-spacing:1px;font-family:var(--sans)}
+.foot-col a,.foot-col p{display:block;margin:0 0 8px;color:#b6c7e2;cursor:pointer;font-size:13px}
+.foot-col a:hover{color:#fff}
+.foot-bottom{display:flex;justify-content:space-between;gap:30px;padding-top:22px;color:#8ea4c4;font-size:12.5px}
+.foot-bottom a{color:#a9bddc;margin-left:18px;cursor:pointer}
+.foot-bottom a:hover{color:#fff}
+
+/* ============ 弹窗 & 桌面提示 ============ */
+.modal-mask{position:fixed;inset:0;background:rgba(8,22,46,.6);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:120}
+.modal-mask.show{display:flex}
+.modal{width:640px;max-height:76vh;overflow:auto;background:#fff;border-radius:22px;padding:34px 38px;box-shadow:0 30px 80px rgba(5,18,42,.4)}
+.modal h3{margin:0 0 14px;color:var(--blue);font-size:26px;font-family:var(--serif);font-weight:700}
+.modal p{font-size:14px;color:#4f6076;line-height:1.9;margin:0 0 10px}
+.modal .close{float:right;cursor:pointer;color:#8495ad;font-size:24px;line-height:1;margin-top:-4px}
+.desk-gate{display:none}
+@media (max-width:900px){.desk-gate{display:flex;position:fixed;inset:0;background:#fff;z-index:999;align-items:center;justify-content:center;font:15px/1.8 "Microsoft YaHei",sans-serif;color:#333;padding:30px;text-align:center}}
+</style>
+</head>
+<body data-view="home">
+<div class="desk-gate">本页面仅支持桌面端浏览器访问。</div>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap">
+    <a class="logo" data-go="home" href="#" aria-label="衡济生物首页">
+      <span class="logo-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="11" fill="var(--logo-bg)"/><path d="M13 33c6.2-2.6 9.7-8.4 9.7-16.2 7.2 0 12.8 2.5 15.1 8.4 1.2 3.1.5 6.3-1.8 8.8" fill="none" stroke="var(--logo-mark)" stroke-width="3" stroke-linecap="round"/><circle cx="13" cy="33" r="2.7" fill="var(--logo-mark)"/><circle cx="36" cy="34" r="2.7" fill="var(--logo-mark)"/><circle cx="23.2" cy="16.2" r="2.3" fill="var(--logo-mark)"/></svg></span>
+      <span class="logo-text"><span class="name">衡济生物</span><span class="en">HENGJI BIOTHERAPEUTICS</span></span>
+    </a>
+    <nav class="main" id="mainNav">
+      <a data-go="home" class="active" href="#">首页</a>
+      <a data-go="about" href="#">关于衡济</a>
+      <a data-go="pipeline" href="#">研发管线</a>
+      <a data-go="news" href="#">新闻中心</a>
+      <a data-go="compliance" href="#">合规与质量</a>
+      <a data-go="contact" href="#">联系我们</a>
+    </nav>
+    <div class="head-stock"><span>股票代码</span><b>835017</b></div>
+  </div>
+</header>
+
+<!-- ============ 视图：首页 ============ -->
+<section id="view-home">
+  <div class="hero">
+    <div class="wrap">
+      <h1 class="hero-display"><span class="l1">以临床价值</span><span class="l2">驱动创新</span></h1>
+      <div class="hero-sub">
+        <p>衡济生物聚焦围术期疼痛管理与急性肝损伤修复，持续建设从候选分子发现到临床开发的转化平台。</p>
+        <div class="hero-actions">
+          <a class="pill pill-white" data-go="pipeline" href="#">查看研发管线 <span>→</span></a>
+          <a class="pill pill-ghost" data-go="about" href="#">了解衡济生物</a>
+          <a class="pill pill-ghost" href="#promo" id="watchPromoBtn"><span class="play-ico">▶</span> 观看产品介绍片</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll">SCROLL<span></span></div>
+  </div>
+
+  <div class="culture">
+    <div class="wrap">
+      <h2>我们的使命</h2>
+      <p>秉承“让每一台手术后的疼痛，都有更可控的答案”的初心，衡济生物以临床需求为起点，聚焦围术期用药与急性组织损伤修复，持续建设从靶点验证、候选分子筛选、制剂开发到临床研究管理的转化平台。</p>
+    </div>
+  </div>
+
+  <div class="brand-band">
+    <div class="wrap">
+      <h2>衡济生物</h2>
+      <p class="band-sub">以临床需求为起点，以患者为中心，致力于成为围术期治疗领域的创新生物医药企业。</p>
+      <a class="pill pill-white" data-go="about" href="#">深入了解我们的公司</a>
+      <div class="stats">
+        <div class="stat-card"><span class="stat-label">在研项目</span><div class="stat-num"><b data-count="3">3</b><i> 项</i></div><span class="stat-cap">覆盖围术期疼痛与肝损伤修复</span></div>
+        <div class="stat-card"><span class="stat-label">核心管线</span><div class="stat-num"><b data-count="1">1</b><i> 项</i></div><span class="stat-cap">HJ-017 注射液进入Ⅱ期临床</span></div>
+        <div class="stat-card"><span class="stat-label">研发团队</span><div class="stat-num"><b data-count="62">62</b><i>%</i></div><span class="stat-cap">研发与临床运营人员占比</span></div>
+        <div class="stat-card"><span class="stat-label">成立年份</span><div class="stat-num"><b data-count="2018">2018</b><i> 年</i></div><span class="stat-cap">扎根贵阳国家高新技术产业开发区</span></div>
+      </div>
+      <div class="band-note">*数据截至 2024 年 11 月，仅用于企业介绍</div>
+    </div>
+  </div>
+
+  <div class="showcase">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>研发与质量</h2>
+        <p>从靶点发现到临床研究，我们以规范的质量体系贯穿药物全生命周期，让创新更可靠、更可及。</p>
+      </div>
+      <div class="feature-row">
+        <figure class="feature-media"><img src="assets/company/lab.jpg" alt="衡济生物研发实验室"></figure>
+        <div class="feature-text">
+          <span class="tag">核心管线 · HJ-017 注射液</span>
+          <h3>让术后疼痛管理<br>拥有更可控的答案</h3>
+          <p>HJ-017 注射液拟用于腹腔镜手术后中重度疼痛的短期治疗。Ⅱ期临床由贵阳澄明医院单中心开展，已完成 60 例受试者入组及随访；2024 年 11 月，公司基于整体研发布局及资源配置考虑终止该项研究。</p>
+          <a class="pill pill-blue" data-go="pipeline" href="#">查看研发管线</a>
+        </div>
+      </div>
+      <div class="feature-row reverse">
+        <div class="feature-text">
+          <span class="tag">质量体系 · 合规与质量</span>
+          <h3>以质量与合规<br>贯穿药物全生命周期</h3>
+          <p>公司建立覆盖药物研发、临床研究管理与供应商管理的质量管理体系，通过 GB/T 19001-2016 / ISO 9001:2015 年度监督审核，持续强化药物警戒与受试者权益保护。</p>
+          <a class="pill pill-blue" data-go="compliance" href="#">了解合规与质量</a>
+        </div>
+        <figure class="feature-media"><img src="assets/company/review.jpg" alt="质量与合规评审会议"></figure>
+      </div>
+    </div>
+  </div>
+
+  <div class="promo-section">
+    <div class="wrap">
+      <div class="sec-head row">
+        <div><h2>产品介绍片</h2><p>本片介绍 HJ-017 注射液的项目背景、临床研究进展、公司概况及研究用药冷链管理。</p></div>
+        <span class="sec-meta">HJ-017 注射液 · 2024-08</span>
+      </div>
+      <!-- 2025-03-18: 首页产品片音轨已按安全整改要求重新压制（信息技术部） -->
+      <div class="promo-grid" id="promo">
+        <div class="promo-player">
+          <video id="hj017Video" controls preload="metadata" poster="assets/promo/hj017_poster.jpg">
+            <source src="assets/promo/hj017_promo.mp4" type="video/mp4">
+            您的浏览器不支持 HTML5 视频播放。
+          </video>
+        </div>
+        <aside class="promo-side">
+          <h3>HJ-017 注射液</h3>
+          <div class="sub">腹腔镜手术后中重度疼痛 · 临床研究阶段</div>
+          <p>本片介绍 HJ-017 注射液的项目背景、临床研究进展、公司概况及研究用药冷链管理。</p>
+          <div class="promo-facts"><span>时长 01:36</span><span>2024 年 8 月</span><span>医学事务部</span></div>
+          <ul class="promo-chapters">
+            <li><b>01</b> 临床需求：术后疼痛管理</li>
+            <li><b>02</b> 产品概况：HJ-017 注射液</li>
+            <li><b>03</b> 临床开发：Ⅱ期研究进展</li>
+            <li><b>04</b> 质量与研究：规范化管理</li>
+            <li><b>05</b> 公司概况：立足贵阳</li>
+            <li><b>06</b> 供应链：研究用药冷链</li>
+          </ul>
+          <p class="note">本片仅供企业介绍及医学专业人士参考，不构成医疗建议。建议佩戴耳机观看。</p>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <div class="fields">
+    <div class="wrap">
+      <div class="sec-head row">
+        <div><h2>核心领域</h2><p>我们在围术期用药与急性组织损伤修复领域不断积累，形成研发、临床与质量相互衔接的四个核心方向。</p></div>
+        <a class="pill pill-blue" data-go="pipeline" href="#">了解更多</a>
+      </div>
+      <div class="field-grid">
+        <a class="field-card" data-go="pipeline" href="#">
+          <div class="field-img"><img src="assets/company/operating.jpg" alt="围术期疼痛管理"></div>
+          <div class="field-bd"><h3>围术期疼痛管理</h3><p>开发起效快、镇痛持续时间可控、呼吸抑制风险更低的术后镇痛药物，覆盖腹腔镜及开放手术场景。</p></div>
+        </a>
+        <a class="field-card" data-go="pipeline" href="#">
+          <div class="field-img"><img src="assets/company/lab.jpg" alt="急性肝损伤修复"></div>
+          <div class="field-bd"><h3>急性肝损伤修复</h3><p>围绕缺血再灌注损伤、药物性肝损伤等方向布局生物大分子候选药物，探索围术期器官保护的临床价值。</p></div>
+        </a>
+        <a class="field-card" data-go="about" href="#">
+          <div class="field-img"><img src="assets/company/conference.jpg" alt="临床研究运营"></div>
+          <div class="field-bd"><h3>临床研究运营</h3><p>与本地临床机构建立长期合作，开展研究者发起研究与注册临床研究，覆盖立项、监查、数据与归档全流程。</p></div>
+        </a>
+        <a class="field-card" data-go="compliance" href="#">
+          <div class="field-img"><img src="assets/company/review.jpg" alt="质量与合规体系"></div>
+          <div class="field-bd"><h3>质量与合规体系</h3><p>建立覆盖药物研发、临床研究管理与供应商管理的质量管理体系，通过 ISO 9001 年度监督审核。</p></div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="news-band">
+    <div class="wrap">
+      <div class="sec-head row">
+        <div><h2>焦点新闻</h2><p>公司公告、研发进展、质量合规与人才招募动态。</p></div>
+        <a class="pill pill-outline" data-go="news" href="#">全部新闻</a>
+      </div>
+      <div class="news-list">
+        <a class="news-row open-news" data-id="n1" href="#">
+          <div class="news-date">2024-11-20</div>
+          <div class="news-main"><span class="news-cat">公司公告</span><h3>关于终止 HJ-017 注射液Ⅱ期临床研究的公告</h3><p>公司决定终止 HJ-017 注射液用于腹腔镜手术后中重度疼痛的Ⅱ期临床研究。本次终止系基于整体研发布局及资源配置考虑，与临床研究中的安全性信号无关。</p></div>
+          <div class="news-thumb t1"><span>公告</span></div>
+        </a>
+        <a class="news-row open-news" data-id="n2" href="#">
+          <div class="news-date">2024-10-09</div>
+          <div class="news-main"><span class="news-cat">公司新闻</span><h3>衡济生物：HJ-017 Ⅱ期临床完成全部受试者随访</h3><p>10 月 9 日，贵阳衡济生物科技有限公司宣布，HJ-017 注射液Ⅱ期临床研究已完成全部 60 例受试者末次随访。</p></div>
+          <div class="news-thumb t2"><span>临床进展</span></div>
+        </a>
+        <a class="news-row open-news" data-id="n3" href="#">
+          <div class="news-date">2024-08-19</div>
+          <div class="news-main"><span class="news-cat">公司新闻</span><h3>衡济生物通过 2024 年度质量管理体系监督审核</h3><p>认证机构对公司质量管理体系开展 2024 年度监督审核，审核范围覆盖药物研发、临床研究管理与供应商管理。</p></div>
+          <div class="news-thumb t3"><span>质量体系</span></div>
+        </a>
+        <a class="news-row open-news" data-id="n4" href="#">
+          <div class="news-date">2024-05-16</div>
+          <div class="news-main"><span class="news-cat">公司新闻</span><h3>HJ-017 Ⅱ期临床完成中期入组</h3><p>HJ-017 注射液Ⅱ期临床研究已完成中期入组目标，累计入组受试者 30 例，项目整体进度符合预期。</p></div>
+          <div class="news-thumb t4"><span>中期入组</span></div>
+        </a>
+        <a class="news-row open-news" data-id="n5" href="#">
+          <div class="news-date">2023-12-08</div>
+          <div class="news-main"><span class="news-cat">公司公告</span><h3>HJ-017 注射液获得临床试验批准通知书</h3><p>公司收到国家药品监督管理部门核准签发的临床试验批准通知书，同意 HJ-017 注射液开展临床试验。</p></div>
+          <div class="news-thumb t5"><span>获批临床</span></div>
+        </a>
+      </div>
+      <a class="intern-ad open-news" data-id="n0" href="#" aria-label="查看衡济生物 2026 年实习生招募详情">
+        <div class="intern-mark"><em>JOIN US</em><strong>实习招募</strong></div>
+        <div class="intern-copy">
+          <h3>衡济生物 2026 年实习生招募</h3>
+          <p>药学、临床医学、生物技术、数据管理等相关专业在读 · 贵阳 · B3 栋</p>
+        </div>
+        <div class="intern-roles"><span>质量研究</span><span>临床运营</span><span>药物警戒</span><span>数据管理</span></div>
+        <span class="intern-go">查看岗位 <i>→</i></span>
+      </a>
+    </div>
+  </div>
+
+  <div class="system">
+    <div class="wrap">
+      <div class="sec-head row">
+        <div><h2>研发体系</h2><p>以全流程能力推动创新药物从实验室走向临床。</p></div>
+        <a class="pill pill-blue" data-go="about" href="#">了解衡济生物</a>
+      </div>
+      <div class="system-grid">
+        <div class="system-tile"><h3>靶点验证<br>与机制研究</h3><p>围绕围术期疼痛、急性肝损伤等适应症开展机制验证与生物标志物探索。</p></div>
+        <div class="system-tile"><h3>候选分子<br>筛选与优化</h3><p>从先导化合物发现到候选分子确定，系统评估活性、选择性与成药性。</p></div>
+        <div class="system-tile"><h3>制剂开发<br>与质量分析</h3><p>围绕注射剂与口服制剂开展处方工艺开发，建立全过程质量控制方法。</p></div>
+        <div class="system-tile"><h3>临床研究<br>与运营管理</h3><p>依托本地临床机构开展注册临床研究，覆盖立项、监查、数据与归档全流程。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 视图：关于衡济 ============ -->
+<section id="view-about" class="hidden">
+  <div class="page-hero">
+    <div class="wrap">
+      <div class="breadcrumb"><a data-go="home" href="#">首页</a><span>/</span>关于衡济</div>
+      <h1>关于衡济</h1>
+      <p>以临床需求为起点的生物医药研发企业</p>
+    </div>
+  </div>
+  <div class="page-body">
+    <div class="wrap">
+      <figure class="about-photo">
+        <img src="assets/company/hq.jpg" alt="衡济生物研发中心">
+        <figcaption>衡济生物研发中心 · 贵阳国家高新技术产业开发区生物医药产业园 B3 栋（示意）</figcaption>
+      </figure>
+      <div class="two-col">
+        <div class="prose">
+          <p>贵阳衡济生物科技有限公司成立于 2018 年，位于贵阳国家高新技术产业开发区生物医药产业园，是一家聚焦围术期用药与急性组织损伤修复的生物医药企业。</p>
+          <p>公司围绕围术期疼痛管理、术后肝功能保护等临床场景，构建了从靶点验证、候选分子筛选、制剂开发到临床试验管理的研发体系。核心团队来自国内高校、临床机构及制药企业，研发与临床运营人员占公司员工总数的 62%。</p>
+          <p>衡济生物在贵阳设有药物研发中心与临床运营中心，并与本地临床机构建立长期合作，围绕未满足的临床需求开展研究者发起研究与注册临床研究。</p>
+          <h3>研发方向</h3>
+          <p>围术期疼痛：开发起效快、镇痛持续时间可控、呼吸抑制风险更低的术后镇痛药物，覆盖腹腔镜及开放手术场景。</p>
+          <p>急性肝损伤修复：围绕缺血再灌注损伤、药物性肝损伤等方向布局生物大分子候选药物，探索围术期器官保护的临床价值。</p>
+          <h3>联系方式</h3>
+          <p>地址：贵阳国家高新技术产业开发区·生物医药产业园 B3 栋（示例地址）<br>商务与媒体：bd@235.com<br>人力资源：hr@235.com</p>
+        </div>
+        <aside>
+          <div class="side-box"><h4>企业信息</h4><div class="bd">成立时间：2018 年 6 月<br>注册资本：5,000 万元<br>注册地：贵州省贵阳市<br>员工规模：约 80 人<br>核心领域：围术期用药、肝病治疗</div></div>
+          <div class="side-box"><h4>质量与合规</h4><div class="bd"><a data-go="compliance">合规与质量 →</a><br><a data-go="pipeline">研发管线 →</a></div></div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 视图：研发管线 ============ -->
+<section id="view-pipeline" class="hidden">
+  <div class="page-hero">
+    <div class="wrap">
+      <div class="breadcrumb"><a data-go="home" href="#">首页</a><span>/</span>研发管线</div>
+      <h1>研发管线</h1>
+      <p>截至 2024 年 11 月</p>
+    </div>
+  </div>
+  <div class="page-body alt">
+    <div class="wrap">
+      <div class="stack">
+        <div class="pipe-card">
+          <div><h3>HJ-017 注射液</h3><div class="tgt">术后中重度疼痛</div></div>
+          <div><p>小分子注射剂，拟用于腹腔镜手术后中重度疼痛的短期治疗。Ⅱ期临床由贵阳澄明医院单中心开展，已完成 60 例受试者入组及随访。</p></div>
+          <div><span class="badge stop">Ⅱ期 · 已终止</span></div>
+        </div>
+        <div class="pipe-card">
+          <div><h3>HJ-021 注射液</h3><div class="tgt">术后急性肝损伤</div></div>
+          <div><p>重组蛋白候选药物，处于临床前药效及安全性评价阶段，拟探索围术期缺血再灌注相关肝损伤的保护作用。</p></div>
+          <div><span class="badge">临床前</span></div>
+        </div>
+        <div class="pipe-card">
+          <div><h3>HJ-030 片</h3><div class="tgt">术后恶心呕吐</div></div>
+          <div><p>口服小分子候选化合物，处于先导化合物优化阶段。</p></div>
+          <div><span class="badge">发现阶段</span></div>
+        </div>
+      </div>
+      <div class="table-card">
+        <table class="g-table">
+          <thead><tr><th>项目</th><th>适应症</th><th>阶段</th><th>研究中心</th><th>状态</th></tr></thead>
+          <tbody>
+            <tr><td>HJ-017 注射液</td><td>腹腔镜手术后中重度疼痛</td><td>Ⅱ期</td><td>贵阳澄明医院</td><td>已终止（2024-11）</td></tr>
+            <tr><td>HJ-021 注射液</td><td>术后急性肝损伤</td><td>临床前</td><td>—</td><td>推进中</td></tr>
+            <tr><td>HJ-030 片</td><td>术后恶心呕吐</td><td>发现阶段</td><td>—</td><td>推进中</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 视图：新闻中心 ============ -->
+<section id="view-news" class="hidden">
+  <div class="page-hero">
+    <div class="wrap">
+      <div class="breadcrumb"><a data-go="home" href="#">首页</a><span>/</span>新闻中心</div>
+      <h1>新闻中心</h1>
+      <p>公司公告、研发进展、质量合规与人才招募动态</p>
+    </div>
+  </div>
+  <div class="page-body">
+    <div class="wrap">
+      <div class="two-col" id="newsTwoCol">
+        <div id="newsListView" class="news-list-page"></div>
+        <aside>
+          <div class="side-box"><h4>媒体联系</h4><div class="bd">pr@235.com<br>工作时间：工作日 09:00–17:30</div></div>
+          <div class="side-box"><h4>相关链接</h4><div class="bd"><a href="https://gbio.duckdns.org/" target="_blank">贵阳生物医药行业观察</a><br><a href="https://chengming.gbio.duckdns.org/" target="_blank">贵阳澄明医院药物临床试验机构</a></div></div>
+        </aside>
+      </div>
+      <div id="newsDetailView" class="hidden">
+        <a class="back-link" id="backNews" href="#">← 返回新闻列表</a>
+        <div id="newsDetail"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 视图：合规与质量 ============ -->
+<section id="view-compliance" class="hidden">
+  <div class="page-hero">
+    <div class="wrap">
+      <div class="breadcrumb"><a data-go="home" href="#">首页</a><span>/</span>合规与质量</div>
+      <h1>合规与质量</h1>
+      <p>药物警戒 · 受试者权益 · 数据与归档</p>
+    </div>
+  </div>
+  <div class="page-body alt">
+    <div class="wrap">
+      <div class="two-col">
+        <div class="prose">
+          <h3>药物警戒体系</h3>
+          <p>衡济生物建立覆盖临床试验期间及上市后阶段的药物警戒管理体系，由药物警戒负责人统筹个例安全性报告、信号检测与定期安全性更新。</p>
+          <h3>受试者权益保护</h3>
+          <p>所有注册临床研究均经组长单位伦理委员会审查同意后实施。受试者参加研究前应充分了解研究目的、流程、获益与风险，并签署知情同意书。</p>
+          <h3>数据与归档</h3>
+          <p>临床研究数据按方案及法规要求进行采集、核查、锁定与归档。研究终止后，所有原始记录及电子数据副本按规定期限保存。</p>
+          <p>稽查预审或监管核查所需的电子数据副本，由信息技术部按审批流程从内部归档系统调取，不通过公司官网对外提供访问。</p>
+          <!-- TODO(luo.wen, 2025-04-02): 合规页旧入口已撤，稽查预审只读镜像临时路径 /A-07归档终端/ ，审计结束后迁入内网归档系统 -->
+        </div>
+        <aside>
+          <div class="side-box"><h4>合规举报</h4><div class="bd">compliance@235.com<br>内线：0400<br>所有举报由质量部独立受理。</div></div>
+          <div class="side-box"><h4>质量管理体系</h4><div class="bd">ISO 9001 质量管理体系认证<br>2024 年度监督审核通过<br>证书编号：QMS-2024-0087（示例）</div></div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 视图：联系我们 ============ -->
+<section id="view-contact" class="hidden">
+  <div class="page-hero contact">
+    <div class="wrap">
+      <div class="breadcrumb"><a data-go="home" href="#">首页</a><span>/</span>联系我们</div>
+      <h1>联系我们</h1>
+      <p>贵阳国家高新技术产业开发区·生物医药产业园 B3 栋（示例地址）</p>
+    </div>
+  </div>
+  <div class="page-body">
+    <div class="wrap">
+      <div class="visit-head"><h2>园区位置与气象</h2><span>贵阳国家高新技术产业开发区 · 生物医药产业园</span></div>
+      <div class="visit-grid">
+        <a class="visit-map" href="办公区实景/" aria-label="查看衡济生物研发中心办公区监控画面">
+          <svg viewBox="0 0 760 428" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <pattern id="mapGrid" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M38 0H0V38" fill="none" stroke="#dfe7f3" stroke-width=".8"/></pattern>
+              <filter id="mapShadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#123c50" flood-opacity=".18"/></filter>
+            </defs>
+            <rect width="760" height="428" fill="#eef3fa"/>
+            <rect width="760" height="428" fill="url(#mapGrid)" opacity=".75"/>
+            <path d="M-30 20c70-32 138-18 190 12 38 22 22 64-36 75-77 14-138-4-178-26z" fill="#d9e8e2"/>
+            <path d="M560-20c62 8 120 38 150 82 16 25-8 45-52 43-70-4-118-34-132-75-8-25 6-48 34-50z" fill="#dcebe2"/>
+            <path d="M-30 300c34-28 92-34 140-14 30 13 36 44 20 82-12 28-64 38-118 30-26-4-42-16-42-36z" fill="#d9e8e2"/>
+            <path d="M615 258c42-36 104-28 146 2v168H596c-14-54-8-140 19-170z" fill="#d7e9e1"/>
+            <path d="M-20 392c80-34 154-46 232-32 74 13 112 42 104 68H-20z" fill="#d5e6f3"/>
+            <g fill="#f9fbff" stroke="#d5dfee" stroke-width="1">
+              <rect x="44" y="104" width="138" height="98" rx="2"/>
+              <rect x="42" y="220" width="150" height="86" rx="2"/>
+              <rect x="220" y="42" width="112" height="78" rx="2"/>
+              <rect x="364" y="34" width="112" height="72" rx="2"/>
+              <rect x="380" y="216" width="110" height="78" rx="2"/>
+              <rect x="522" y="280" width="126" height="84" rx="2"/>
+              <rect x="210" y="324" width="102" height="72" rx="2"/>
+            </g>
+            <g fill="none" stroke="#cfdaeb" stroke-width="1.3" opacity=".95">
+              <rect x="56" y="114" width="52" height="34"/><rect x="118" y="114" width="52" height="34"/>
+              <rect x="56" y="156" width="52" height="34"/><rect x="118" y="156" width="52" height="34"/>
+              <rect x="54" y="232" width="60" height="28"/><rect x="122" y="232" width="58" height="28"/>
+              <rect x="54" y="268" width="60" height="26"/><rect x="122" y="268" width="58" height="26"/>
+              <rect x="232" y="54" width="86" height="24"/><rect x="232" y="86" width="42" height="24"/><rect x="278" y="86" width="40" height="24"/>
+              <rect x="376" y="46" width="86" height="24"/><rect x="376" y="78" width="40" height="18"/><rect x="422" y="78" width="40" height="18"/>
+              <rect x="392" y="228" width="86" height="24"/><rect x="392" y="260" width="40" height="22"/><rect x="438" y="260" width="40" height="22"/>
+              <rect x="534" y="292" width="44" height="26"/><rect x="586" y="292" width="50" height="26"/><rect x="534" y="326" width="102" height="26"/>
+              <rect x="222" y="336" width="76" height="22"/><rect x="222" y="366" width="36" height="18"/><rect x="264" y="366" width="34" height="18"/>
+            </g>
+            <path d="M-20 188C118 176 282 196 462 172S674 146 790 162" fill="none" stroke="#cfdaeb" stroke-width="27"/>
+            <path d="M-20 188C118 176 282 196 462 172S674 146 790 162" fill="none" stroke="#ffffff" stroke-width="20"/>
+            <path d="M-20 188C118 176 282 196 462 172S674 146 790 162" fill="none" stroke="#e6dfcc" stroke-width="1.2" stroke-dasharray="10 12"/>
+            <path d="M334-20C316 88 346 214 302 448" fill="none" stroke="#cfdaeb" stroke-width="23"/>
+            <path d="M334-20C316 88 346 214 302 448" fill="none" stroke="#ffffff" stroke-width="17"/>
+            <path d="M-20 334C174 308 420 354 790 304" fill="none" stroke="#cfdaeb" stroke-width="19"/>
+            <path d="M-20 334C174 308 420 354 790 304" fill="none" stroke="#ffffff" stroke-width="13"/>
+            <path d="M660-20C642 112 672 268 634 448" fill="none" stroke="#cfdaeb" stroke-width="18"/>
+            <path d="M660-20C642 112 672 268 634 448" fill="none" stroke="#ffffff" stroke-width="12"/>
+            <g fill="#7f92ac" font-size="10" font-family="'Microsoft YaHei',sans-serif" letter-spacing="2">
+              <text x="92" y="183" transform="rotate(-4 92 183)">科 创 南 路</text>
+              <text x="588" y="153" transform="rotate(-6 588 153)">科 创 南 路</text>
+              <text x="318" y="372" transform="rotate(82 318 372)">园 区 一 路</text>
+              <text x="102" y="346" transform="rotate(5 102 346)">高 新 路</text>
+              <text x="668" y="250" transform="rotate(-78 668 250)">生 物 医 药 园 二 路</text>
+            </g>
+            <g fill="#7286a1" font-size="9.5" font-family="Arial,'Microsoft YaHei',sans-serif">
+              <text x="70" y="154">A1</text><text x="70" y="272">A2</text><text x="250" y="108">B1</text><text x="394" y="94">B2</text><text x="548" y="348">C1</text>
+            </g>
+            <path d="M482 94L616 94L616 200L482 200Z" fill="rgba(40,89,166,.10)" stroke="#2859a6" stroke-width="1.4" stroke-dasharray="5 4"/>
+            <g filter="url(#mapShadow)">
+              <path d="M502 174L502 132L584 132L584 174Z" fill="#2859a6"/>
+              <path d="M502 132L520 117L602 117L584 132Z" fill="#6a9bdb"/>
+              <path d="M584 132L602 117L602 158L584 174Z" fill="#1c4384"/>
+              <g stroke="#cfe1f8" stroke-width="1" opacity=".78">
+                <path d="M513 143h16M538 143h16M513 154h16M538 154h16"/>
+              </g>
+            </g>
+            <g fill="#86b3a4" opacity=".82">
+              <circle cx="468" cy="146" r="5"/><circle cx="462" cy="164" r="4"/><circle cx="470" cy="183" r="4.5"/>
+              <circle cx="624" cy="111" r="4.5"/><circle cx="634" cy="127" r="4"/><circle cx="627" cy="211" r="5"/><circle cx="479" cy="214" r="4"/>
+            </g>
+            <g>
+              <circle cx="548" cy="86" r="22" fill="none" stroke="#2859a6" stroke-opacity=".18" stroke-width="2"/>
+              <circle cx="548" cy="86" r="13" fill="none" stroke="#2859a6" stroke-opacity=".35" stroke-width="1.5"/>
+              <path d="M548 100c-7.5-9.6-12-14.8-12-20.3a12 12 0 1124 0c0 5.5-4.5 10.7-12 20.3z" fill="#2859a6" stroke="#fff" stroke-width="1.6"/>
+              <circle cx="548" cy="79.5" r="4.2" fill="#f2f7fe"/>
+            </g>
+            <g transform="translate(712,34)">
+              <circle r="15" fill="rgba(255,255,255,.9)" stroke="#cfdaeb"/>
+              <path d="M0-9L4 3H-4Z" fill="#2859a6"/><text x="-3" y="12" font-size="7" fill="#2859a6" font-family="Arial">N</text>
+            </g>
+            <rect x="26" y="386" width="58" height="6" fill="none" stroke="#8fa2bc"/>
+            <path d="M26 389h58M26 386v6M84 386v6" stroke="#8fa2bc"/><text x="92" y="394" font-size="9" fill="#7c90aa" font-family="'Microsoft YaHei',sans-serif">100 m</text>
+          </svg>
+          <div class="map-search"><i></i>贵阳高新生物医药产业园 · B3 栋</div>
+          <div class="map-pin-label"><b>衡济生物 · B3 栋</b><span>研发中心 · 办公区</span></div>
+          <div class="map-legend">区位示意图 · 非精确比例</div>
+          <div class="map-cta">点击查看监控画面 <span>→</span></div>
+        </a>
+        <div class="visit-card">
+          <div class="station"><b>园区微气象站 · HJ-2024</b><em>运行正常</em></div>
+          <div class="visit-weather">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <circle cx="24" cy="24" r="12" fill="#f6c96b"/>
+              <g stroke="#f0b94f" stroke-width="2" stroke-linecap="round">
+                <path d="M24 5v5M24 38v5M5 24h5M38 24h5M10.5 10.5l3.6 3.6M33.9 33.9l3.6 3.6M37.5 10.5l-3.6 3.6"/>
+              </g>
+              <path d="M18 48c-5.5 0-9-3.6-9-8.2 0-4.2 3-7.2 7-7.6 2-5 6.6-8.2 12.1-8.2 7.2 0 13 5.2 13.7 12.2 4.2.2 7.2 3.1 7.2 7 0 2.9-1.6 5.4-4.2 6.5-1.6.8-3.3 1.1-5.4 1.1H18z" fill="#f2f8f9" stroke="#bcd8de" stroke-width="2"/>
+            </svg>
+            <div>
+              <div class="temp">23℃</div>
+              <div class="desc">多云 · 体感舒适</div>
+              <div class="meta">观测时间 2024-08-20 09:00</div>
+            </div>
+            <div class="cond">湿度 78%<br>东南风 2 级<br>能见度 12 km</div>
+          </div>
+          <div class="visit-facts">
+            <div><small>站 点 坐 标</small><b>26.6469°N, 106.6267°E</b></div>
+            <div><small>海 拔</small><b>约 1,240 m</b></div>
+            <div><small>站 点 编 号</small><b>HJ-2024（2024 年建站）</b></div>
+            <div><small>覆 盖 区 域</small><b>生物医药产业园 B3 栋</b></div>
+          </div>
+          <p class="addr"><b>衡济生物研发中心</b> · 贵阳国家高新技术产业开发区生物医药产业园 B3 栋<br>园区微气象站 HJ-2024 为园区企业提供温度、湿度、风向与降水监测服务。</p>
+          <a class="visit-cta" href="办公区实景/">查看研发中心办公区监控画面 →<small>点击地图或按钮进入 · 支持滚轮缩放画面</small></a>
+        </div>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card"><h3>商务合作</h3><p>bd@235.com</p><p>内线：0410</p></div>
+        <div class="contact-card"><h3>媒体联络</h3><p>pr@235.com</p><p>内线：0411</p></div>
+        <div class="contact-card"><h3>临床运营</h3><p>clinical@235.com</p><p>内线：0412</p></div>
+        <div class="contact-card"><h3>合规与质量</h3><p>compliance@235.com</p><p>内线：0400</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <div class="logo">
+          <span class="logo-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="11" fill="var(--logo-bg)"/><path d="M13 33c6.2-2.6 9.7-8.4 9.7-16.2 7.2 0 12.8 2.5 15.1 8.4 1.2 3.1.5 6.3-1.8 8.8" fill="none" stroke="var(--logo-mark)" stroke-width="3" stroke-linecap="round"/><circle cx="13" cy="33" r="2.7" fill="var(--logo-mark)"/><circle cx="36" cy="34" r="2.7" fill="var(--logo-mark)"/><circle cx="23.2" cy="16.2" r="2.3" fill="var(--logo-mark)"/></svg></span>
+          <span class="logo-text"><span class="name">衡济生物</span><span class="en">HENGJI BIOTHERAPEUTICS</span></span>
+        </div>
+        <p>贵阳衡济生物科技有限公司<br>聚焦围术期用药与急性组织损伤修复的生物医药企业。</p>
+      </div>
+      <div class="foot-col">
+        <h5>快速导航</h5>
+        <a data-go="about">关于衡济</a>
+        <a data-go="pipeline">研发管线</a>
+        <a data-go="news">新闻中心</a>
+        <a data-go="compliance">合规与质量</a>
+        <a data-go="contact">联系我们</a>
+        <a class="open-news" data-id="n0" href="#">加入我们</a>
+      </div>
+      <div class="foot-col">
+        <h5>联系我们</h5>
+        <p>贵阳国家高新技术产业开发区<br>生物医药产业园 B3 栋（示例地址）</p>
+        <p>bd@235.com<br>pr@235.com</p>
+      </div>
+      <div class="foot-col">
+        <h5>投资者与合规</h5>
+        <p>股票代码：835017（示例）</p>
+        <a data-modal="legal">法律声明</a>
+        <a data-modal="legal">隐私政策</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2021–2026 贵阳衡济生物科技有限公司 版权所有。本网站内容仅供参考，不构成任何治疗建议或投资建议。</span>
+      <span><a data-modal="legal">法律声明</a><a data-modal="legal">隐私政策</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-mask" id="modalMask">
+  <div class="modal"><span class="close" id="modalClose">×</span><h3 id="modalTitle"></h3><div id="modalBody"></div></div>
+</div>
+
+<script>
+const NEWS = {
+  n0: {
+    date: "2026-12-18", title: "衡济生物 2026 年实习生招募启动", cat: "人才招募", thumb: "实习招募",
+    meta: "衡济生物人力资源部　招募编号：HR-2026-11",
+    body: `
+      <p class="noindent">衡济生物 2026—2027 年度实习生招募现已启动。本次招募面向药学、临床医学、生物技术、数据管理等相关专业在读学生，实习地点为贵阳国家高新技术产业开发区生物医药产业园 B3 栋。</p>
+      <h3>一、招募岗位</h3>
+      <p><b>质量研究实习生（2 名）</b>：协助开展分析方法确认、样品收发与实验记录整理；药学、药物分析、制药工程等相关专业优先。</p>
+      <p><b>临床运营实习生（2 名）</b>：协助临床试验中心文档管理、受试者随访提醒与项目会议纪要整理；药学、临床医学、护理学等相关专业优先。</p>
+      <p><b>药物警戒实习生（1 名）</b>：协助安全性报告录入、文献检索与安全性信息归档；药学、医学相关专业优先。</p>
+      <p><b>数据管理实习生（1 名）</b>：协助电子数据采集系统（EDC）的数据录入核查、疑问清单整理与归档；药学、医学信息工程、数据管理等相关专业优先。</p>
+      <h3>二、岗位要求</h3>
+      <p>本科二年级及以上或研究生在读，每周可到岗不少于 3 天，实习期不少于 3 个月，寒假期间可连续到岗者优先；工作细致，具备良好的文献检索、文字表达与团队协作能力；有实验室或临床研究相关实践经历者优先。</p>
+      <h3>三、实习安排</h3>
+      <p>公司提供实习津贴、工作日午餐及高新区通勤班车，为每位实习生安排带教导师；实习期满且考核合格者出具实习证明，表现优秀者可在毕业后优先进入校园招聘通道。</p>
+      <h3>四、投递方式</h3>
+      <p>请将个人简历（PDF）发送至 <b>hr@235.com</b>，邮件主题及简历文件请命名为「实习生应聘－岗位－姓名－学校」。本轮招募自即日起长期有效，首批面试于 2027 年 1 月滚动安排。</p>
+      <p class="sign">衡济生物人力资源部<br>2026 年 12 月 18 日</p>
+    `
+  },
+  n1: {
+    date: "2024-11-20", title: "关于终止 HJ-017 注射液Ⅱ期临床研究的公告", cat: "公司公告", thumb: "公告",
+    meta: "证券代码：835017（示例）　公告编号：2024-063",
+    body: `
+      <p class="noindent">本公司及董事会全体成员保证信息披露内容的真实、准确和完整，没有虚假记载、误导性陈述或重大遗漏。</p>
+      <h3>一、项目基本情况</h3>
+      <p>HJ-017 注射液为公司自主研发的小分子注射剂，拟用于腹腔镜手术后中重度疼痛的短期治疗。该项目于 2023 年 12 月获得临床试验批准通知书，2024 年 4 月在贵阳澄明医院启动Ⅱ期临床研究，计划入组 60 例受试者。</p>
+      <h3>二、终止原因</h3>
+      <p>基于公司整体研发布局及资源配置考虑，经审慎评估，公司决定终止 HJ-017 注射液Ⅱ期临床研究。本次终止与临床研究中的安全性信号无关。</p>
+      <h3>三、已入组受试者安排</h3>
+      <p>截至 2024 年 10 月 9 日，本项目已完成全部 60 例受试者的末次随访。公司将会同研究机构按照相关法规及研究方案要求，完成后续数据归档与保存工作。</p>
+      <h3>四、对公司的影响</h3>
+      <p>本次终止不会对公司现有主营业务及持续经营能力产生重大不利影响。公司将继续推进 HJ-021、HJ-030 等在研项目的研发工作。</p>
+      <h3>五、其他说明</h3>
+      <p>公司指定信息披露媒体为《贵阳生物医药行业观察》及公司官网，敬请投资者注意投资风险。</p>
+      <p class="sign">贵阳衡济生物科技有限公司董事会<br>2024 年 11 月 20 日</p>
+    `
+  },
+  n2: {
+    date: "2024-10-09", title: "衡济生物：HJ-017 Ⅱ期临床完成全部受试者随访", cat: "公司新闻", thumb: "临床进展",
+    meta: "公司新闻",
+    body: `
+      <p class="noindent">10 月 9 日，贵阳衡济生物科技有限公司宣布，HJ-017 注射液用于腹腔镜手术后中重度疼痛的Ⅱ期临床研究已完成全部 60 例受试者末次随访。</p>
+      <p>该研究由贵阳澄明医院药物临床试验机构承担，主要研究者为该院麻醉科主任医师顾明远。研究期间未发生与研究药物相关的严重不良事件。</p>
+      <p>公司表示，将结合完整数据开展统计分析，并在此基础上评估后续临床开发计划。</p>
+    `
+  },
+  n3: {
+    date: "2024-08-19", title: "衡济生物通过 2024 年度质量管理体系监督审核", cat: "公司新闻", thumb: "质量体系",
+    meta: "公司新闻",
+    body: `
+      <p class="noindent">近日，认证机构对贵阳衡济生物科技有限公司质量管理体系进行了 2024 年度监督审核。审核范围覆盖药物研发、临床研究管理与供应商管理。</p>
+      <p>审核组认为，公司质量管理体系持续符合 GB/T 19001-2016 / ISO 9001:2015 标准要求，推荐保持认证注册资格。</p>
+    `
+  },
+  n4: {
+    date: "2024-05-16", title: "HJ-017 Ⅱ期临床完成中期入组", cat: "公司新闻", thumb: "中期入组",
+    meta: "公司新闻",
+    body: `
+      <p class="noindent">贵阳衡济生物科技有限公司今日披露，HJ-017 注射液Ⅱ期临床研究已完成中期入组目标，累计入组受试者 30 例。</p>
+      <p>该研究采用随机、双盲、安慰剂对照设计，拟在贵阳澄明医院单中心入组 60 例接受腹腔镜手术的患者。公司临床运营部表示，项目整体进度符合预期。</p>
+    `
+  },
+  n5: {
+    date: "2023-12-08", title: "HJ-017 注射液获得临床试验批准通知书", cat: "公司公告", thumb: "获批临床",
+    meta: "公司公告",
+    body: `
+      <p class="noindent">近日，贵阳衡济生物科技有限公司收到国家药品监督管理部门核准签发的临床试验批准通知书，同意公司申报的 HJ-017 注射液开展临床试验。</p>
+      <p>HJ-017 注射液拟用于腹腔镜手术后中重度疼痛。公司拟于 2024 年一季度启动Ⅱ期临床研究。</p>
+    `
+  }
+};
+const ORDER = ["n0","n1","n2","n3","n4","n5"];
+const VIEWS = ["home","about","pipeline","news","compliance","contact"];
+const headerEl = document.getElementById('siteHeader');
+function updateHeader(){
+  headerEl.classList.toggle('scrolled', window.scrollY > 40);
+}
+function go(view){
+  VIEWS.forEach(v=>document.getElementById('view-'+v).classList.toggle('hidden', v!==view));
+  document.querySelectorAll('#mainNav a').forEach(a=>a.classList.toggle('active', a.dataset.go===view));
+  document.body.dataset.view = view;
+  if(view==='news'){ showNewsList(); }
+  window.scrollTo(0,0);
+  updateHeader();
+}
+const newsListView=document.getElementById('newsListView');
+const newsDetailView=document.getElementById('newsDetailView');
+const newsTwoCol=document.getElementById('newsTwoCol');
+function newsRowHtml(id, idx){
+  const n=NEWS[id];
+  const plain=n.body.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+  return `<a class="news-row open-news" data-id="${id}" href="#">
+    <div class="news-main">
+      <div class="news-meta"><span class="news-date">${n.date}</span><span class="news-cat">${n.cat||'公司新闻'}</span></div>
+      <h3>${n.title}</h3>
+      <p>${plain.slice(0,96)}…</p>
+    </div>
+    <div class="news-thumb t${id.replace('n','')}"><span>${n.thumb||'新闻'}</span></div>
+  </a>`;
+}
+function showNewsList(){
+  newsTwoCol.classList.remove('hidden');
+  newsListView.classList.remove('hidden'); newsDetailView.classList.add('hidden');
+  newsListView.innerHTML = ORDER.map((id,i)=>newsRowHtml(id,i)).join('');
+}
+function openNews(id){
+  const n=NEWS[id]; if(!n) return;
+  go('news');
+  newsTwoCol.classList.add('hidden');
+  newsListView.classList.add('hidden'); newsDetailView.classList.remove('hidden');
+  document.getElementById('newsDetail').innerHTML = `<h1 class="article-title">${n.title}</h1><div class="article-meta">${n.date} · ${n.meta}</div><div class="article-body">${n.body}</div>`;
+  window.scrollTo(0,0);
+}
+document.addEventListener('click', e=>{
+  const g=e.target.closest('[data-go]'); if(g){ e.preventDefault(); go(g.dataset.go); return; }
+  const o=e.target.closest('.open-news'); if(o){ e.preventDefault(); openNews(o.dataset.id); return; }
+  if(e.target.closest('#backNews')){ e.preventDefault(); showNewsList(); return; }
+  const m=e.target.closest('[data-modal]'); if(m){ e.preventDefault();
+    document.getElementById('modalTitle').textContent='法律声明';
+    document.getElementById('modalBody').innerHTML='<p>本页面为虚构互动作品《静默批号》的组成部分。页面所涉城市地名仅作场景设定，所涉企业、机构、人物、药物、研究项目及事件均为虚构，与任何真实单位、个人或事件无关。</p><p>本网站所示管线、公告、联系方式及财务信息均为剧情道具，不构成医疗建议、投资建议或法律意见。</p>';
+    document.getElementById('modalMask').classList.add('show');
+  }
+});
+document.getElementById('modalClose').onclick=()=>document.getElementById('modalMask').classList.remove('show');
+document.getElementById('modalMask').addEventListener('click', e=>{ if(e.target.id==='modalMask') e.currentTarget.classList.remove('show'); });
+document.getElementById('watchPromoBtn').addEventListener('click', e=>{
+  e.preventDefault(); go('home');
+  setTimeout(()=>{ const el=document.getElementById('promo'); if(el) el.scrollIntoView({behavior:'smooth',block:'center'}); }, 40);
+});
+window.addEventListener('scroll', updateHeader, {passive:true});
+window.addEventListener('hashchange', ()=>{ if(location.hash==='#contact') go('contact'); });
+function setupStats(){
+  const nums=document.querySelectorAll('.stat-num b[data-count]');
+  if(!nums.length || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  nums.forEach(el=>{ el.textContent='0'; });
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(!entry.isIntersecting) return;
+      const el=entry.target; io.unobserve(el);
+      const target=parseInt(el.dataset.count,10); const dur=1300; const t0=performance.now();
+      const tick=now=>{ const p=Math.min(1,(now-t0)/dur); el.textContent=Math.round(target*(1-Math.pow(1-p,3))); if(p<1) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    });
+  },{threshold:.3});
+  nums.forEach(el=>io.observe(el));
+}
+go(location.hash === '#contact' ? 'contact' : 'home');
+setupStats();
+</script>
+</body>
+</html>
