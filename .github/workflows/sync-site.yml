@@ -1,0 +1,42 @@
+name: Build and publish site to gh-pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-site
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main (build script)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: meta
+      - name: Checkout gh-pages (published site)
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: site
+      - name: Build site files from original source snapshot
+        run: python3 meta/tools/build_site.py site
+      - name: Commit and push published site
+        run: |
+          cd site
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Build Hengji Bio standalone site"
+            git push origin HEAD:gh-pages
+          fi
