@@ -26,8 +26,12 @@ jobs:
         with:
           ref: gh-pages
           path: site
+      - name: Install attachment build dependencies
+        run: python3 -m pip install --quiet reportlab python-docx
       - name: Build site files from original source snapshot
         run: python3 meta/tools/build_site.py site
+      - name: Build recruitment attachments (exam PDF and answer sheet DOCX)
+        run: python3 meta/tools/build_attachments.py site
       - name: Commit and push published site
         run: |
           cd site
