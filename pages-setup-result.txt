@@ -1,10 +1,10 @@
 == GET /pages ==
 {
   "url": "https://api.github.com/repos/wslbb34/hengji-bio/pages",
-  "status": "errored",
-  "cname": null,
+  "status": "building",
+  "cname": "hj.gbio.duckdns.org",
   "custom_404": false,
-  "html_url": "https://wslbb34.github.io/hengji-bio/",
+  "html_url": "http://hj.gbio.duckdns.org/",
   "build_type": "legacy",
   "source": {
     "branch": "gh-pages",
@@ -13,7 +13,15 @@
   "public": true,
   "protected_domain_state": null,
   "pending_domain_unverified_at": null,
-  "https_enforced": true
+  "https_certificate": {
+    "state": "approved",
+    "description": "The certificate has been approved.",
+    "domains": [
+      "hj.gbio.duckdns.org"
+    ],
+    "expires_at": "2027-03-26"
+  },
+  "https_enforced": false
 }
 
 HTTP 200
