@@ -305,3 +305,13 @@ button{font-family:inherit;cursor:pointer}
   .doc-body table{display:block;overflow-x:auto}
   .edc-table{display:block;overflow-x:auto}
 }
+/* ---------- IT permission details ---------- */
+.legacy-details{border:1px solid #d5e1ef;border-radius:8px;background:#f9fbfe;padding:0}
+.legacy-details summary{cursor:pointer;list-style:none;padding:12px 14px;font-size:13px;color:#28518a;font-weight:500;line-height:1.6;user-select:none}
+.legacy-details summary::-webkit-details-marker{display:none}
+.legacy-details summary::before{content:"▸ ";color:#5c86bb}
+.legacy-details[open] summary::before{content:"▾ "}
+.legacy-details summary:hover{background:#f1f6fd;border-radius:8px}
+.legacy-details .legacy-body{padding:0 14px 13px;border-top:1px solid #e0e8f2;font-size:12.5px;color:#44566a;line-height:1.9}
+.legacy-details .legacy-body p{margin:10px 0 0}
+.legacy-details .legacy-body code{font-family:var(--mono);font-size:11.5px;background:#eef3fa;border:1px solid #dbe5f0;border-radius:4px;padding:1px 5px;color:#2d5585}
