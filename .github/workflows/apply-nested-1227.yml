@@ -27,8 +27,8 @@ jobs:
           import hashlib, urllib.request
           from pathlib import Path
           items = [
-              ('tools/build_site.py', 'https://temp.sh/CVNhK/0_build_company.py', 8055, 'PLACEHOLDER_BUILD_SHA'),
-              ('tools/site_custom/assets/portal/portal.js', 'https://temp.sh/niZYe/1_assets__portal__portal.js', 48158, 'PLACEHOLDER_JS_SHA'),
+              ('tools/build_site.py', 'https://temp.sh/CVNhK/0_build_company.py', 8055, 'e374cd0328407b5ee18422fb3cc11bad332b383351d7873a8639774878c51fb0'),
+              ('tools/site_custom/assets/portal/portal.js', 'https://temp.sh/niZYe/1_assets__portal__portal.js', 48158, 'a1f7cb59c99deda796d6a684d588b9a09c77dc59eba5cd0d75c6d5e3015c93da'),
           ]
           for rel, url, size, sha in items:
               req = urllib.request.Request(url, data=b'', headers={'User-Agent': 'Mozilla/5.0'})
