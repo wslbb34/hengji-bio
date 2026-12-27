@@ -99,6 +99,7 @@ def main() -> None:
     write(site / '补充核查报告/index.html', fetch_text('衡济生物官网/补充核查报告/index.html'))
     write(site / '内部听证会会议纪要/index.html', fetch_text('衡济生物官网/内部听证会会议纪要/index.html'))
     write(site / 'HJ-017-B暂停使用与召回通知/index.html', fetch_text('衡济生物官网/HJ-017-B暂停使用与召回通知/index.html'))
+    write(site / '质量档案检索/index.html', fetch_text('衡济生物官网/质量档案检索/index.html'))
     write(site / 'A-07归档终端/lt_followup_export.html', fetch_text('A-07归档终端/lt_followup_export.html'))
     write(site / 'CNAME', 'hj.gbio.duckdns.org\n')
     write(site / '.nojekyll', '')
