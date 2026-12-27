@@ -140,17 +140,17 @@
       id: 'lt01-list',
       file: 'LT-01_长期随访名单_核对摘要_20260819.txt',
       title: 'LT-01 长期随访名单（核对摘要）',
-      meta: '导出：2026-08-19 18:19｜数据源：A-07 / lt_followup｜关联受试者：S061 → S039',
+      meta: '导出：2026-08-19 18:19｜范围：LT-01 长期随访名单（S061）',
       html: function () { return '' +
-        '<p>LT-01 长期随访表（A-07 只读镜像）中，受试者 <b>S061</b> 共 4 条记录，均标记“已完成”。S061 在受试者表 subjects 中登记为“筛选失败”，无知情同意书、无随机记录、无给药记录。</p>' +
+        '<p>LT-01 长期随访表摘要：受试者 <b>S061</b> 共 4 条记录（6、12、18、24 个月），均标记“已完成”。S061 在受试者主表中登记为“筛选失败”；EDC 生产库无 S061 的知情同意、随机及给药记录。</p>' +
         '<table>' +
-        '<tr><th>随访编号</th><th>时点</th><th>计划日期</th><th>实际日期</th><th>状态</th><th>数据来源</th><th>电话备注</th><th>录入人</th></tr>' +
-        '<tr><td>LT-01-S061-06M</td><td>6 个月</td><td>2025-02-18</td><td>2025-03-20</td><td>已完成</td><td>门诊检验导入（S054）</td><td><b>2025-03-20 电话：家属称患者已死亡，别再打了。</b></td><td>shen.che</td></tr>' +
-        '<tr><td>LT-01-S061-12M</td><td>12 个月</td><td>2025-08-18</td><td>2025-08-18</td><td>已完成</td><td>门诊检验导入（S054）</td><td>—</td><td>shen.che</td></tr>' +
-        '<tr><td>LT-01-S061-18M</td><td>18 个月</td><td>2026-02-18</td><td>2026-02-18</td><td>已完成</td><td>门诊检验导入（S054）</td><td>—</td><td>shen.che</td></tr>' +
-        '<tr><td>LT-01-S061-24M</td><td>24 个月</td><td>2026-08-18</td><td>2026-08-18</td><td>已完成</td><td>门诊检验导入（S054）；ALT 34、AST 31、TBIL 14.8、INR 1.06</td><td>无肝损伤</td><td>shen.che</td></tr>' +
+        '<tr><th>随访编号</th><th>时点</th><th>计划日期</th><th>实际日期</th><th>状态</th><th>录入人</th></tr>' +
+        '<tr><td>LT-01-S061-06M</td><td>6 个月</td><td>2025-02-18</td><td>2025-03-20</td><td>已完成</td><td>shen.che</td></tr>' +
+        '<tr><td>LT-01-S061-12M</td><td>12 个月</td><td>2025-08-18</td><td>2025-08-18</td><td>已完成</td><td>shen.che</td></tr>' +
+        '<tr><td>LT-01-S061-18M</td><td>18 个月</td><td>2026-02-18</td><td>2026-02-18</td><td>已完成</td><td>shen.che</td></tr>' +
+        '<tr><td>LT-01-S061-24M</td><td>24 个月</td><td>2026-08-18</td><td>2026-08-18</td><td>已完成</td><td>shen.che</td></tr>' +
         '</table>' +
-        '<p>核对线索：S061 在备用随机号池 reserve_slots 中对应 S039；在 EDC 生产库中无 S061 的受试者主页。完整导出见 <a href="https://hj.gbio.duckdns.org/A-07归档终端/lt_followup_export.html" target="_blank" rel="noopener">A-07 LT-01 长期随访导出</a>。</p>' +
+        '<p>本摘要仅列随访状态与日期。原始电话备注、检验来源及受试者编号对应关系未随摘要导出，需在 A-07 归档终端中核对 LT-01 原表。</p>' +
         '<div class="notice">归档复核提示：若 S039 已于 2024-08-19 死亡，则 S061 在 2025—2026 年“完成 24 个月随访”的记录需与源病历、检验系统及电话记录逐条核对。</div>'; }
     },
     {
@@ -439,6 +439,7 @@
               '<a href="#" data-goto="edc">EDC 培训生视图</a>' +
               '<a href="https://chengming.gbio.duckdns.org/冷链监测旧节点/" target="_blank" rel="noopener">冷链监测旧节点 ↗</a>' +
               '<a href="../办公区实景/" target="_blank" rel="noopener">办公区实景 ↗</a>' +
+              '<a href="https://hj.gbio.duckdns.org/A-07归档终端/" target="_blank" rel="noopener">A-07 归档终端（只读镜像） ↗</a>' +
             '</div>' +
           '</div>' +
           '<div class="card card-pad" style="margin-bottom:14px">' +

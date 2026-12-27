@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>质量档案检索 · 衡济生物</title>
+<style>
+  :root{--blue:#2859a6;--ink:#1f2c38;--muted:#667687;--line:#d9e2ea;--soft:#f3f6f9;--teal:#1f8a77}
+  *{box-sizing:border-box}
+  body{margin:0;background:#eef2f6;color:var(--ink);font:14px/1.75 "Microsoft YaHei","PingFang SC",Arial,sans-serif}
+  .top{background:#123a6b;color:#fff;padding:12px 0}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .brand{font-weight:700;letter-spacing:.08em}
+  .brand small{font-weight:400;opacity:.72;margin-left:10px;letter-spacing:0}
+  .top a{color:#dce8f8;text-decoration:none;font-size:12.5px}
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px}
+  .hero{padding:26px 0 8px}
+  .crumb{color:#6d7e8f;font-size:12px;margin-bottom:7px}
+  h1{font-size:24px;letter-spacing:.06em;margin:0 0 5px}
+  .sub{color:var(--muted);margin:0}
+  .card{background:#fff;border:1px solid var(--line);box-shadow:0 4px 16px rgba(31,44,56,.05);margin:16px 0 22px;padding:22px 24px 24px}
+  .search-row{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
+  .search-row input{flex:1;min-width:260px;border:1px solid #b9c8d6;padding:10px 12px;font:14px/1.4 "Microsoft YaHei",sans-serif;outline:none;background:#fff}
+  .search-row input:focus{border-color:var(--blue);box-shadow:0 0 0 2px rgba(40,89,166,.12)}
+  .search-row button{border:1px solid var(--blue);background:var(--blue);color:#fff;padding:10px 22px;font:14px/1.4 "Microsoft YaHei",sans-serif;cursor:pointer;letter-spacing:.08em}
+  .search-row button:hover{background:#1e468c}
+  .notice{font-size:12px;color:#708090;margin:10px 0 0}
+  #result{margin-top:20px;border-top:1px solid var(--line);padding-top:18px;min-height:60px}
+  #result .empty{color:#7c8a98;font-size:13px}
+  .entry{border:1px solid #cfdae5;background:#f9fbfd;padding:15px 17px}
+  .entry h2{font-size:16px;margin:0 0 9px;letter-spacing:.02em}
+  .kv{display:grid;grid-template-columns:100px 1fr;gap:4px 12px;font-size:13px;margin:0 0 11px}
+  .kv dt{color:#758493}
+  .kv dd{margin:0}
+  .mono{font-family:Consolas,"Courier New",monospace;letter-spacing:.02em}
+  .entry p{margin:7px 0;font-size:13px}
+  .entry a{color:var(--teal);text-decoration:underline}
+  .warn{color:#8a5b16;background:#fff8e8;border:1px solid #ecd7a7;padding:8px 10px;font-size:12.5px;margin-top:10px}
+  .foot{font-size:11.5px;color:#83909c;line-height:1.9;padding:0 0 32px}
+  .foot a{color:#56718a}
+  @media(max-width:640px){.kv{grid-template-columns:1fr}.kv dt{font-weight:600;margin-top:5px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">贵阳衡济生物科技有限公司<small>质量部 · 质量档案目录（内部只读）</small></div>
+    <a href="../">返回公司官网</a>
+  </div>
+</header>
+<div class="wrap">
+  <div class="hero">
+    <div class="crumb">首页 / 合规与质量 / 质量档案检索</div>
+    <h1>质量档案检索</h1>
+    <p class="sub">已归档质量记录的目录级检索。仅支持档案号或通知文号精确匹配，不提供原始记录全文。</p>
+  </div>
+
+  <div class="card">
+    <div class="search-row">
+      <input id="q" type="text" autocomplete="off" spellcheck="false" placeholder="请输入档案号或通知文号">
+      <button type="button" id="searchBtn">检索</button>
+    </div>
+    <p class="notice">目录更新：2026-12-26。档案原件由质量部保管；扫描件与电子正文按归档状态分别同步，未同步件仅在目录中保留登记信息。</p>
+    <div id="result"><div class="empty">请输入完整的档案号或文号后检索。</div></div>
+  </div>
+
+  <div class="foot">
+    <p>本页面为内部质量档案目录的只读检索入口。如需调阅原件、复制或外借，请按《质量档案管理规程》向质量部档案管理员提交申请。</p>
+    <p><a href="../">贵阳衡济生物科技有限公司</a> · 本页面为《静默批号》虚构作品内的企业页面，所涉机构、人员、档案及事件均为虚构。</p>
+  </div>
+</div>
+<script>
+(function(){
+  var input = document.getElementById('q');
+  var result = document.getElementById('result');
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  var records = {
+    'HJ-QA-2024-0816-021': {
+      title: 'HJ-017 Ⅱ期隔离批号处置与交接资料',
+      rows: [
+        ['档案号', '<span class="mono">HJ-QA-2024-0816-021</span>'],
+        ['归档日期', '2024-08-16'],
+        ['责任部门', '质量部'],
+        ['载体', '纸质原件（质量部档案柜）'],
+        ['电子正文', '未单独数字化；2026-12-26 已随《关于暂停使用并召回 HJ-017-B 注射液的通知》（文号 HJ-QA-2026-1226）重新归档。'],
+        ['调阅方式', '凭通知文号 <span class="mono">HJ-QA-2026-1226</span> 检索本目录后调阅。']
+      ],
+      note: '本条目仅登记卷内文件题名及归档去向，不展示正文。'
+    },
+    'HJ-QA-2026-1226': {
+      title: '关于暂停使用并召回 HJ-017-B 注射液的通知',
+      rows: [
+        ['文号', '<span class="mono">HJ-QA-2026-1226</span>'],
+        ['发布日期', '2026-12-26 17:30'],
+        ['责任部门', '质量部'],
+        ['归档状态', '已发布；正文及附件 1 已同步。'],
+        ['涉及处方', 'HJ-017-B0（含辅料 S-17）及标示为 HJ-017-B 的后续处方']
+      ],
+      links: [
+        ['查看通知正文', '../HJ-017-B暂停使用与召回通知/'],
+        ['附件 1：B0 配制与发放台账（2024-08）', '../办公区实景/归档环境/B0_配制与发放台账_202408.html']
+      ],
+      note: '附件 2（DEV-2024-021 冷链偏差与隔离批号流向）由澄明医院冷链监测旧节点保存，不随本通知重复归档。'
+    }
+  };
+  function render(){
+    var raw = input.value.trim().toUpperCase().replace(/\s+/g, '').replace(/[—–－]/g, '-');
+    if(!raw){ result.innerHTML = '<div class="empty">请输入完整的档案号或文号后检索。</div>'; return; }
+    var rec = records[raw];
+    if(!rec){
+      result.innerHTML = '<div class="entry"><h2>未检索到记录</h2><p>在 2024—2026 年质量档案目录中未找到与 <span class="mono">' + esc(input.value.trim()) + '</span> 精确匹配的档案号或文号。</p><p style="color:#7c8a98">请核对编号是否完整，包括前缀 HJ-QA- 及连字符。</p></div>';
+      return;
+    }
+    var html = '<div class="entry"><h2>' + esc(rec.title) + '</h2><dl class="kv">';
+    rec.rows.forEach(function(r){ html += '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; });
+    html += '</dl>';
+    if(rec.links && rec.links.length){
+      html += '<p>' + rec.links.map(function(l){ return '<a href="' + l[1] + '" target="_blank" rel="noopener">' + l[0] + ' →</a>'; }).join('　') + '</p>';
+    }
+    if(rec.note) html += '<p style="color:#526575">' + rec.note + '</p>';
+    html += '</div>';
+    result.innerHTML = html;
+  }
+  document.getElementById('searchBtn').addEventListener('click', render);
+  input.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); render(); } });
+})();
+</script>
+</body>
+</html>
