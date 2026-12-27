@@ -14,12 +14,28 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - name: Apply archived portal file
+      - name: Patch portal file
         run: |
-          curl -fL "https://aka.doubaocdn.com/s/dZibjStqrQ" -o /tmp/portal.tar.xz
-          tar -xJf /tmp/portal.tar.xz
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('tools/site_custom/assets/portal/portal.js')
+          s = p.read_text(encoding='utf-8')
+          pairs = [
+            ('<tr><td>HJ-017 历史协作空间（旧版 EDC 镜像）</td><td>只读（模板继承）</td><td>待清理</td><td class="muted">见下方模板明细</td></tr>', '<tr><td>HJ-017 历史协作空间（旧版 EDC 镜像）</td><td>只读（模板继承）</td><td>保全中</td><td class="muted">见下方模板明细</td></tr>'),
+            ('<p><b>清理状态：</b>遗留账号清理工单 <b>IT-2025-0328</b> 处于<b>挂起</b>状态，旧版协作平台账号尚未停用，新员工模板照原样复用。</p>', '<p><b>清理状态：</b>因药监部门对 HJ-017 Ⅱ期项目开展数据溯源核查，原项目账号及操作记录须保持原状，不得停用、改密或删除；遗留账号清理工单 <b>IT-2025-0328</b> 处于<b>挂起</b>状态，旧版协作平台账号尚未停用，新员工模板照原样复用。</p>'),
+            ('旧版登录页为早期账号口令校验，未接入统一单点登录。</p>', '旧版登录页为早期账号口令校验，未接入统一单点登录。历史账号的私人空间未纳入项目归档与本次核查导出范围，随账号原样保留。</p>'),
+          ]
+          for old, new in pairs:
+              if s.count(old) != 1:
+                  raise SystemExit(f'expected 1 match, got {s.count(old)}: {old[:50]}')
+              s = s.replace(old, new)
+          p.write_text(s, encoding='utf-8')
+          print('patched portal.js', len(s))
+          PY
+      - name: Commit and push to main
+        run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
+          git add tools/site_custom/assets/portal/portal.js
           git commit -m "Update portal IT retention notes for official data review"
           git push origin HEAD:main
