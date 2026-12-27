@@ -269,6 +269,16 @@ button,input{font-family:inherit}
           </div>
         </div>
       </section>
+
+      <section id="view-personal" class="view hidden">
+        <div class="panel">
+          <div class="panel-hd"><h2>个人备忘</h2><span class="meta">个人空间 · 仅本人可见</span></div>
+          <div class="panel-bd">
+            <div class="notice-box">此区域为当前账号在本机保留的私人草稿与备忘，不属于项目归档数据，未向其他成员共享。</div>
+            <div class="table-wrap"><table class="data-table" id="personalTable"></table></div>
+          </div>
+        </div>
+      </section>
     </main>
   </div>
   <footer class="page-foot"><div class="inner"><span>© 2024 贵阳衡济生物科技有限公司 信息技术部 · EDC v2.8.4</span><span><a href="../A-07归档终端/" target="_blank">A-07 归档节点</a>　<a data-modal="legal">法律声明</a></span></div></footer>
@@ -552,6 +562,7 @@ function setView(name){
   if(name === 'members') renderMembers();
   if(name === 'accounts') renderAccounts();
   if(name === 'notes') renderNotes();
+  if(name === 'personal') renderPersonal();
   window.scrollTo(0,0);
 }
 
@@ -651,6 +662,18 @@ function renderAccounts(){
     return esc(v ?? '—');
   });
 }
+function renderPersonal(){
+  if(!db || !user) return;
+  const rows = objRows(db.exec("SELECT note_id, owner, created_at, title, body, visibility FROM personal_notes WHERE owner = '" + user.username.replace(/'/g,"''") + "' ORDER BY created_at DESC"));
+  const heads = ['编号','记录人','时间','标题','内容','可见范围'];
+  document.getElementById('personalTable').innerHTML = tableHtml(heads, rows, (r,j)=>{
+    if(j===0) return esc(r.note_id);
+    if(j===2) return '<span class="mono">' + esc(r.created_at) + '</span>';
+    if(j===4) return '<span class="narrative">' + esc(r.body).replace(/(https?:\/\/[^\s。]+)/g, '<a href="$1" target="_blank" rel="noopener" style="color:#2f6f8f;text-decoration:underline">$1</a>') + '</span>';
+    const map = ['note_id','owner','created_at','title','body','visibility'];
+    return esc(r[map[j]] ?? '—');
+  });
+}
 function renderNotes(){
   if(!db || !user || user.role_code !== 'ADMIN') return;
   const rows = objRows(db.exec('SELECT note_id, subject_id, author, created_at, body, level FROM admin_notes ORDER BY created_at DESC'));
@@ -669,7 +692,12 @@ function enterDashboard(u){
   loginView.style.display = 'none';
   appView.style.display = 'flex';
   const nav = document.getElementById('sideNav');
-  nav.querySelectorAll('button').forEach(b=>{ if(b.dataset.view === 'notes' || b.dataset.view === 'accounts') b.remove(); });
+  nav.querySelectorAll('button').forEach(b=>{ if(b.dataset.view === 'notes' || b.dataset.view === 'accounts' || b.dataset.view === 'personal') b.remove(); });
+  if(u.username === 'zhou.xiaoman'){
+    const pn = document.createElement('button');
+    pn.dataset.view = 'personal'; pn.textContent = '个人备忘';
+    nav.appendChild(pn);
+  }
   if(u.role_code === 'ADMIN'){
     const b = document.createElement('button');
     b.dataset.view = 'notes'; b.textContent = '系统备注';
