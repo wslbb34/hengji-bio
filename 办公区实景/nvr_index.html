@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:,">
+<meta name="robots" content="noindex,nofollow">
+<title>NVR-01 回放与上传索引 · 衡济生物</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#0b1117;color:#d8e4ec;font:13px/1.65 "Microsoft YaHei","PingFang SC",Arial,sans-serif}
+  .top{display:flex;align-items:center;gap:16px;padding:14px 24px;background:#111b25;border-bottom:1px solid #23313e}
+  .logo{width:30px;height:30px;border:1px solid #7b9bb0;display:flex;align-items:center;justify-content:center;font:700 12px/1 Georgia,serif;color:#e9f4fa;background:#1a3647}
+  .top h1{font-size:15px;margin:0;font-weight:600;letter-spacing:.8px}
+  .top small{display:block;color:#7c95a8;font-size:11px;font-weight:400;letter-spacing:.5px}
+  .top a{margin-left:auto;color:#b9d4e3;text-decoration:none;border:1px solid #314858;padding:6px 12px;border-radius:3px;font-size:12px}
+  .top a:hover{background:#183041;color:#fff}
+  .wrap{max-width:1120px;margin:0 auto;padding:22px 20px 48px}
+  .bar{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 18px;background:#101923;border:1px solid #22303d;padding:12px 16px;margin-bottom:18px;font-size:12px;color:#9fb4c4}
+  .bar b{color:#dce9f2;font-weight:500;margin-left:5px}
+  h2{font-size:13px;letter-spacing:.8px;color:#9fc1d4;margin:24px 0 10px;font-weight:500}
+  table{width:100%;border-collapse:collapse;background:#0f1821;border:1px solid #243442}
+  th,td{padding:8px 10px;border-bottom:1px solid #1d2b37;vertical-align:top;text-align:left;font-size:12px}
+  th{background:#15222e;color:#9bb5c7;font-weight:500;white-space:nowrap}
+  tr:last-child td{border-bottom:0}
+  .mono{font-family:Consolas,"Courier New",monospace;font-size:12px;letter-spacing:.2px}
+  .hl{background:#17252c}
+  .tag{display:inline-block;padding:1px 6px;border-radius:2px;font-size:11px;border:1px solid #3d586a;color:#b9d7e9;background:#142634}
+  a{color:#8fd0ee}
+  .foot{color:#637a8b;font-size:11.5px;margin-top:16px;line-height:1.8}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="logo">HJ</div>
+  <div><h1>NVR-01 回放与上传索引</h1><small>研发中心 B3 栋 3F · 2025-03-18 18:00 — 23:59 · 片段归档</small></div>
+  <a href="./">← 返回 CAM-04 画面</a>
+</div>
+<div class="wrap">
+  <div class="bar">
+    <div>设备<b>NVR-01</b></div>
+    <div>通道<b>CAM-04 / 开放办公区</b></div>
+    <div>日期<b>2025-03-18</b></div>
+    <div>记录条数<b>5</b></div>
+  </div>
+
+  <h2>回放与上载记录</h2>
+  <table>
+    <thead><tr><th>时间</th><th>类型</th><th>源 / 终端</th><th>对象 / 目标</th><th>大小</th><th>状态</th><th>备注</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">21:38:12</td><td>实时录像</td><td class="mono">CAM-04</td><td>开放办公区 · 常态巡检片段</td><td class="mono">48.2 MB</td><td>已归档</td><td>无人员进入</td></tr>
+      <tr class="hl"><td class="mono">21:46:37</td><td>抓拍 / 缓存帧</td><td class="mono">CAM-04</td><td>开放办公区东侧通道 · 储物柜区域</td><td class="mono">4.8 MB</td><td>已归档</td><td>帧编号 <span class="mono">CAM04_20250318_214637</span>；柜内纸页无遮挡；画面中无人员</td></tr>
+      <tr><td class="mono">22:03:25</td><td>录像</td><td class="mono">CAM-04</td><td>开放办公区 · 照明关闭</td><td class="mono">62.1 MB</td><td>已归档</td><td>无人员进入</td></tr>
+      <tr class="hl"><td class="mono">22:10:04</td><td>网络上传</td><td class="mono">10.17.9.31 · luo.wen</td><td><span class="mono">\\HJ-FS01\园区微气象站\归档环境\HJ-2024\B0_配制与发放台账_202408.pdf</span></td><td class="mono">1.8 MB</td><td>成功</td><td>SMB 写操作；来源终端：研发中心 3F-27（信息技术部）</td></tr>
+      <tr><td class="mono">22:14:02 — 22:15:11</td><td>终端访问日志</td><td class="mono">10.17.9.31</td><td>EDC 历史恢复库 · 受试者数据页</td><td class="mono">14 条写入</td><td>完成</td><td>批量修改批次号 <span class="mono">B-0318</span>；操作账号：shen.che、tang.jing、chen.ying、he.lin</td></tr>
+    </tbody>
+  </table>
+
+  <h2>归档环境目录</h2>
+  <table>
+    <thead><tr><th>目录</th><th>说明</th><th>最近写入</th><th>入口</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">\\HJ-FS01\园区微气象站\归档环境\HJ-2024\</td><td>园区微气象站旧版归档目录（SMB 只读镜像）</td><td class="mono">2025-03-18 22:10:04</td><td><a href="归档环境/">打开目录</a></td></tr>
+    </tbody>
+  </table>
+
+  <div class="foot">索引说明：本页由 NVR-01 回放检索插件生成，只展示 2025-03-18 18:00—23:59 的记录；网络上传与终端访问日志来自同一网段网关镜像。</div>
+</div>
+</body>
+</html>

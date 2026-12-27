@@ -145,23 +145,16 @@ body.ready .loading{opacity:0}
           <button class="zbtn" id="zoomIn" aria-label="放大" title="放大">+</button>
           <span class="zval" id="zoomVal">1.0×</span>
           <button class="zreset" id="resetBtn" title="恢复全幅画面">适应窗口</button>
+          <a class="zreset" href="nvr_index.html" title="查看 NVR-01 回放与上传索引">回放索引</a>
         </div>
         <div class="tb-hint">滚轮缩放 · 按住画面拖动 · 双击放大 / 还原</div>
         <div class="tb-meta">NVR-01 · 1/1 通道 · 主码流</div>
       </div>
     </div>
-    <p class="source-line">画面来源：研发中心 3F 开放办公区东侧通道摄像机（CAM-04）· 本地存储归档回放 · 画面时间 2025-03-18 21:46</p>
+    <p class="source-line">画面来源：研发中心 3F 开放办公区东侧通道摄像机（CAM-04）· 本地存储归档回放 · 画面时间 2025-03-18 21:46:37</p>
   </main>
 </div>
 
-<div class="tip" id="tip">柜内笔记本 · 点击查看</div>
-
-<div class="detail-mask" id="detailMask" aria-hidden="true">
-  <div class="detail-card" role="dialog" aria-modal="true" aria-labelledby="detailKicker">
-    <div class="detail-head"><span id="detailKicker"></span><button class="detail-close" id="detailClose" aria-label="关闭">×</button></div>
-    <div id="detailBody"></div>
-  </div>
-</div>
 
 <div class="fallback" id="fallback">
   <div class="box">
@@ -175,14 +168,9 @@ body.ready .loading{opacity:0}
 (function(){
   'use strict';
   const $ = s => document.querySelector(s);
-  const viewer = $('#viewer'), frame = $('#frame'), frameWrap = $('#frameWrap'), tip = $('#tip');
+  const viewer = $('#viewer'), frame = $('#frame'), frameWrap = $('#frameWrap');
   const zoomVal = $('#zoomVal'), zoomRange = $('#zoomRange'), zoomIn = $('#zoomIn'), zoomOut = $('#zoomOut'), resetBtn = $('#resetBtn');
-  const detailMask = $('#detailMask'), detailBody = $('#detailBody'), detailKicker = $('#detailKicker');
-
   const MIN_Z = 1, MAX_Z = 8;
-  // notebook region (fractions of the 16:9 frame): upright handwritten page inside the open locker
-  const HOT = { x: 0.672, y: 0.626, hw: 0.036, hh: 0.064, minZoom: 1.8 };
-
   let scale = 1, tx = 0, ty = 0, vw = 0, vh = 0;
   let down = null, moved = false;
 
@@ -205,53 +193,16 @@ body.ready .loading{opacity:0}
   }
   function zoomAt(px, py, next){
     next = Math.max(MIN_Z, Math.min(MAX_Z, next));
-    if (next <= 1.001){
-      scale = 1; tx = 0; ty = 0; apply(); hideTip(); return;
-    }
+    if (next <= 1.001){ scale = 1; tx = 0; ty = 0; apply(); return; }
     const ix = (px - tx) / scale, iy = (py - ty) / scale;
     tx = px - ix * next;
     ty = py - iy * next;
     scale = next;
     apply();
   }
-  function resetView(){
-    scale = 1; tx = 0; ty = 0; apply(); hideTip();
-    viewer.classList.remove('hot');
-  }
-  function zoomStep(factor){
-    measure();
-    zoomAt(vw / 2, vh / 2, scale * factor);
-  }
+  function resetView(){ scale = 1; tx = 0; ty = 0; apply(); }
+  function zoomStep(factor){ measure(); zoomAt(vw / 2, vh / 2, scale * factor); }
 
-  /* ---------------- hover tip & hotspot ---------------- */
-  function hotRectScreen(){
-    const rect = viewer.getBoundingClientRect();
-    return {
-      cx: rect.left + tx + HOT.x * vw * scale,
-      cy: rect.top + ty + HOT.y * vh * scale,
-      rx: HOT.hw * vw * scale,
-      ry: HOT.hh * vh * scale
-    };
-  }
-  function hitHot(px, py){
-    if (scale < HOT.minZoom) return false;
-    const cx = tx + HOT.x * vw * scale, cy = ty + HOT.y * vh * scale;
-    return Math.abs(px - cx) <= HOT.hw * vw * scale && Math.abs(py - cy) <= HOT.hh * vh * scale;
-  }
-  function showTip(){
-    tip.classList.add('show');
-    // pin to the lower centre of the frame so it never covers the handwriting being read
-    const r = viewer.getBoundingClientRect();
-    const tw = tip.offsetWidth, th = tip.offsetHeight;
-    let x = r.left + r.width / 2 - tw / 2;
-    let y = r.bottom - th - 44;
-    if (y < r.top + 10) y = r.top + 10;
-    tip.style.left = x + 'px';
-    tip.style.top = y + 'px';
-  }
-  function hideTip(){ tip.classList.remove('show'); }
-
-  /* ---------------- wheel zoom ---------------- */
   viewer.addEventListener('wheel', function(e){
     e.preventDefault();
     measure();
@@ -262,10 +213,8 @@ body.ready .loading{opacity:0}
     if (e.deltaMode === 2) delta *= vh;
     const factor = Math.exp(-delta * 0.00135);
     zoomAt(px, py, scale * factor);
-    hideTip();
   }, { passive: false });
 
-  /* ---------------- drag / hover / click ---------------- */
   viewer.addEventListener('pointerdown', function(e){
     if (e.button !== 0) return;
     measure();
@@ -275,64 +224,34 @@ body.ready .loading{opacity:0}
     try { viewer.setPointerCapture(e.pointerId); } catch (err) {}
   });
   viewer.addEventListener('pointermove', function(e){
-    const r = viewer.getBoundingClientRect();
-    const px = e.clientX - r.left, py = e.clientY - r.top;
-    if (down){
-      const dx = e.clientX - down.x, dy = e.clientY - down.y;
-      if (!moved && Math.abs(dx) + Math.abs(dy) > 4){
-        moved = true;
-        viewer.classList.add('grabbing');
-        viewer.classList.remove('hot');
-        hideTip();
-      }
-      if (moved && scale > 1){
-        tx = down.tx + dx;
-        ty = down.ty + dy;
-        apply();
-      }
-      return;
+    if (!down) return;
+    const dx = e.clientX - down.x, dy = e.clientY - down.y;
+    if (!moved && Math.abs(dx) + Math.abs(dy) > 4){
+      moved = true;
+      viewer.classList.add('grabbing');
     }
-    if (hitHot(px, py)){
-      viewer.classList.add('hot');
-      showTip(e.clientX, e.clientY);
-    } else {
-      viewer.classList.remove('hot');
-      hideTip();
+    if (moved && scale > 1){
+      tx = down.tx + dx;
+      ty = down.ty + dy;
+      apply();
     }
   });
   function endPointer(e){
     if (!down) return;
-    const wasMoved = moved;
     down = null; moved = false;
     viewer.classList.remove('grabbing');
     try { viewer.releasePointerCapture(e.pointerId); } catch (err) {}
-    if (!wasMoved && e.type === 'pointerup'){
-      const r = viewer.getBoundingClientRect();
-      if (hitHot(e.clientX - r.left, e.clientY - r.top)){
-        openDetail('notebook');
-        viewer.classList.remove('hot');
-        hideTip();
-      }
-    }
   }
   viewer.addEventListener('pointerup', endPointer);
   viewer.addEventListener('pointercancel', endPointer);
-  viewer.addEventListener('pointerleave', function(){
-    if (!down){ viewer.classList.remove('hot'); hideTip(); }
-  });
   viewer.addEventListener('dblclick', function(e){
     e.preventDefault();
     measure();
     const r = viewer.getBoundingClientRect();
     const px = e.clientX - r.left, py = e.clientY - r.top;
-    if (scale < 1.5){
-      zoomAt(px, py, 3.8);
-    } else {
-      resetView();
-    }
+    if (scale < 1.5){ zoomAt(px, py, 3.8); } else { resetView(); }
   });
 
-  /* ---------------- toolbar ---------------- */
   zoomIn.addEventListener('click', function(){ zoomStep(1.35); });
   zoomOut.addEventListener('click', function(){ zoomStep(1 / 1.35); });
   resetBtn.addEventListener('click', resetView);
@@ -342,8 +261,6 @@ body.ready .loading{opacity:0}
   });
 
   window.addEventListener('keydown', function(e){
-    if (e.key === 'Escape'){ closeDetail(); return; }
-    if (detailMask.classList.contains('show')) return;
     if (e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
     measure();
     if (e.key === '+' || e.key === '='){ e.preventDefault(); zoomStep(1.25); }
@@ -360,7 +277,6 @@ body.ready .loading{opacity:0}
     }
   });
 
-  /* keep the same spot centered when the window is resized */
   let lastVW = 0, lastVH = 0;
   window.addEventListener('resize', function(){
     if (!lastVW || !lastVH) return;
@@ -373,30 +289,6 @@ body.ready .loading{opacity:0}
     lastVW = vw; lastVH = vh;
   });
 
-  /* ---------------- modal detail ---------------- */
-  function openDetail(kind){
-    if (kind === 'notebook'){
-      detailKicker.textContent = '安防监控 · CAM-04 开放办公区 · 2025-03-18 21:46 · 画面局部（罗文储物柜）';
-      detailBody.innerHTML =
-        '<div class="note-wrap"><div class="note-book">' +
-        '<div class="note-date">2025.03.18　<em>安全整改</em></div>' +
-        '<p>归档环境运维账号口令已重置，按下面规则设置：</p>' +
-        '<div class="note-rule">站点代号前缀<br><span>+</span> 账号名<br><span>+</span> 建站年份</div>' +
-        '<p class="note-site">（站点：园区微气象站 HJ-2024）</p>' +
-        '<p class="note-sign">—— 信息技术部</p>' +
-        '</div></div>';
-    }
-    detailMask.classList.add('show');
-    detailMask.setAttribute('aria-hidden', 'false');
-  }
-  function closeDetail(){
-    detailMask.classList.remove('show');
-    detailMask.setAttribute('aria-hidden', 'true');
-  }
-  $('#detailClose').addEventListener('click', closeDetail);
-  detailMask.addEventListener('click', function(e){ if (e.target === detailMask) closeDetail(); });
-
-  /* ---------------- load / ready ---------------- */
   let finished = false;
   function finish(){
     if (finished) return;
@@ -407,9 +299,7 @@ body.ready .loading{opacity:0}
     document.body.classList.add('ready');
     window.__OFFICE_READY__ = true;
   }
-  frame.addEventListener('load', function(){
-    if (frame.naturalWidth > 0) finish();
-  });
+  frame.addEventListener('load', function(){ if (frame.naturalWidth > 0) finish(); });
   frame.addEventListener('error', function(){
     if (frame.dataset.fallback){ $('#fallback').classList.add('show'); return; }
     frame.dataset.fallback = '1';
@@ -417,22 +307,10 @@ body.ready .loading{opacity:0}
     setTimeout(function(){ if (!finished) finish(); }, 1500);
   });
   if (frame.complete && frame.naturalWidth > 0) finish();
-  // watchdog so slow decode never leaves the page hanging
   setTimeout(finish, 8000);
 
-  /* ---------------- debug / QA API ---------------- */
   window.__CCTV__ = {
     state: function(){ measure(); return { scale: scale, tx: tx, ty: ty, vw: vw, vh: vh }; },
-    hot: HOT,
-    focusNotebook: function(z){
-      measure();
-      const nz = Math.max(HOT.minZoom + 0.2, Math.min(MAX_Z, z || 4.2));
-      scale = nz;
-      tx = vw / 2 - HOT.x * vw * nz;
-      ty = vh / 2 - HOT.y * vh * nz;
-      apply();
-      return hotRectScreen();
-    },
     focus: function(fx, fy, z){
       measure();
       const nz = Math.max(MIN_Z, Math.min(MAX_Z, z || 4));
@@ -441,10 +319,7 @@ body.ready .loading{opacity:0}
       ty = vh / 2 - fy * vh * nz;
       apply();
     },
-    reset: resetView,
-    openDetail: openDetail,
-    closeDetail: closeDetail,
-    isDetailOpen: function(){ return detailMask.classList.contains('show'); }
+    reset: resetView
   };
   window.__OFFICE__ = window.__CCTV__;
 })();

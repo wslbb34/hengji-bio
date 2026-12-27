@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>LT-01 长期随访导出 · S061</title>
+<style>
+  :root{--ink:#1c2b33;--muted:#63737d;--line:#d8dee3;--bg:#f4f6f7;--accent:#0f5f75}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.65 "Noto Sans SC","Microsoft YaHei",Arial,sans-serif}
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 20px 56px}
+  .doc{background:#fff;border:1px solid var(--line);box-shadow:0 8px 28px rgba(20,40,50,.06);padding:30px 34px 38px}
+  .top{display:flex;justify-content:space-between;gap:24px;border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:22px}
+  .top h1{font-size:21px;margin:0 0 3px;letter-spacing:.02em}
+  .top .sub{color:var(--muted);font-size:12.5px}
+  .top .file{font-family:Consolas,monospace;font-size:12px;color:var(--muted);text-align:right;white-space:nowrap}
+  .meta{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 20px;margin:0 0 22px;font-size:12.5px}
+  .meta div{border-bottom:1px dotted #cfd7dc;padding:4px 0}
+  .meta b{color:var(--muted);font-weight:500;margin-right:8px}
+  h2{font-size:15px;margin:26px 0 10px;letter-spacing:.02em}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+  th{background:#eef2f4;font-weight:600;white-space:nowrap}
+  td.mono,.mono{font-family:Consolas,"SFMono-Regular",Menlo,monospace;font-size:12px}
+  .warn{background:#fff8e8}
+  .foot{margin-top:20px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:12px}
+  @media(max-width:800px){.meta{grid-template-columns:1fr 1fr}.doc{padding:20px 14px}.top{display:block}.top .file{text-align:left;margin-top:8px;white-space:normal}}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="doc">
+  <div class="top">
+    <div><h1>HJ-017 项目 LT-01 长期随访导出</h1><div class="sub">数据源：A-07 只读镜像 / lt_followup · 受试者 S061</div></div>
+    <div class="file">lt_followup_S061_20260819.csv<br>导出时间：2026-08-19 18:19:57</div>
+  </div>
+  <div class="meta">
+    <div><b>项目编号</b>HJ-017-II-2023</div>
+    <div><b>随访方案</b>LT-01</div>
+    <div><b>受试者编号</b>S061</div>
+    <div><b>导出人</b>luo.wen</div>
+    <div><b>备用号对应</b>S061 → S039</div>
+    <div><b>随访状态</b>已完成 24 个月</div>
+    <div><b>原始电话备注</b>家属称患者已死亡，别再打了</div>
+    <div><b>最近维护</b>2026-08-18 16:10:27</div>
+  </div>
+
+  <h2>表 1　lt_followup（S061，共 4 条）</h2>
+  <table>
+    <thead><tr><th>随访编号</th><th>受试者</th><th>时点</th><th>计划日期</th><th>实际日期</th><th>状态</th><th>数据来源</th><th>电话备注</th><th>录入人</th><th>录入时间</th></tr></thead>
+    <tbody>
+      <tr class="warn"><td class="mono">LT-01-S061-06M</td><td class="mono">S061</td><td>6个月</td><td class="mono">2025-02-18</td><td class="mono">2025-03-20</td><td>已完成</td><td>门诊检验导入（S054）</td><td><b>2025-03-20 电话：家属称患者已死亡，别再打了。</b></td><td>shen.che</td><td class="mono">2025-03-20 16:42:10</td></tr>
+      <tr><td class="mono">LT-01-S061-12M</td><td class="mono">S061</td><td>12个月</td><td class="mono">2025-08-18</td><td class="mono">2025-08-18</td><td>已完成</td><td>门诊检验导入（S054）</td><td>—</td><td>shen.che</td><td class="mono">2025-08-18 15:21:44</td></tr>
+      <tr><td class="mono">LT-01-S061-18M</td><td class="mono">S061</td><td>18个月</td><td class="mono">2026-02-18</td><td class="mono">2026-02-18</td><td>已完成</td><td>门诊检验导入（S054）</td><td>—</td><td>shen.che</td><td class="mono">2026-02-18 15:03:09</td></tr>
+      <tr><td class="mono">LT-01-S061-24M</td><td class="mono">S061</td><td>24个月</td><td class="mono">2026-08-18</td><td class="mono">2026-08-18</td><td>已完成</td><td>门诊检验导入（S054）；ALT 34、AST 31、TBIL 14.8、INR 1.06</td><td>无肝损伤</td><td>shen.che</td><td class="mono">2026-08-18 16:10:27</td></tr>
+    </tbody>
+  </table>
+
+  <h2>表 2　subject_alias（S061）</h2>
+  <table>
+    <thead><tr><th>alias_id</th><th>reserve_id</th><th>source_subject_id</th><th>created_by</th><th>created_at</th><th>note</th></tr></thead>
+    <tbody><tr><td class="mono">1</td><td class="mono">S061</td><td class="mono">S039</td><td>shen.che</td><td class="mono">2024-08-19 23:41:12</td><td>S039 死亡后 3 小时 22 分启用；未在 EDC 新建受试者</td></tr></tbody>
+  </table>
+
+  <h2>表 3　reserve_slots（S061）</h2>
+  <table>
+    <thead><tr><th>slot_id</th><th>random_no</th><th>status</th><th>assigned_to</th><th>created_at</th><th>note</th></tr></thead>
+    <tbody><tr><td class="mono">S061</td><td class="mono">R0061</td><td>已启用</td><td class="mono">S039</td><td class="mono">2024-08-19 23:30:00</td><td>subjects 表占位为筛选失败；实际随访以 lt_followup 为准</td></tr></tbody>
+  </table>
+
+  <div class="foot">本页为 A-07 只读镜像导出文件的浏览器视图。原始表位于数据库 sqlite_master 中，未挂载左侧对象树。</div>
+</div></div>
+</body>
+</html>

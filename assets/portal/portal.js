@@ -71,11 +71,11 @@
         '<p>致 项目组 / 新任驻点 CRC：</p>' +
         '<p>本人周小满，自 2023 年 6 月起担任衡济生物派驻澄明医院药物临床试验机构 CRC，负责 HJ-017 注射液Ⅱ期临床研究（方案编号 HJ-017-CR-201）现场协调工作。现因个人原因于 2024 年 10 月离职，特将未完成及需持续关注事项交接如下：</p>' +
         '<h3>一、受试者随访与源资料</h3>' +
-        '<p>HJ-017 项目计划入组 60 例，2024-10-09 完成全部随访。原始病历、检验报告及 SAE 报告复印件已移交机构档案室，部分资料存放于公司办公区 B3 栋 3F 东区工位储物柜。受试者 <b>S039</b> 于 2024-08 因急性肝衰竭抢救，源病历在住院病历第 2 册；相关 SAE 初始报告已于 2024-08-26 提交，但报告时限、随访记录完整性及出院日期仍需复核。</p>' +
+        '<p>HJ-017 项目计划入组 60 例，2024-10-09 完成全部随访。原始病历、检验报告及 SAE 报告复印件已移交机构档案室，部分资料存放于公司办公区 B3 栋 3F 东区工位储物柜。受试者 <b>S039</b> 于 2024-08-19 因急性肝衰竭抢救无效死亡，源病历在住院病历第 2 册；相关 SAE 初始报告已于 2024-08-19 21:58 提交，但随访记录完整性、死亡日期与 EDC 记录仍需复核。</p>' +
         '<h3>二、EDC 数据与未完成事项</h3>' +
-        '<p>S039 在 2024-08 抢救后的 V2—V5 访视记录在 EDC 中存在缺失或状态异常。据数据管理部 2024-10-09 邮件，拟于 2025 年 3 月以“安全整改数据清理”名义处理相关记录，计划批次号为 <b>B-0318</b>，但截至交接日未附源文件依据或研究者确认记录。请后续核对系统修改日志与审批授权。</p>' +
+        '<p>S039 在 2024-08-19 死亡后的 V4—V6 访视记录在 EDC 中存在异常补录痕迹。据数据管理部 2024-10-09 邮件，拟于 2025 年 3 月以“安全整改数据清理”名义处理相关记录，计划批次号为 <b>B-0318</b>，但截至交接日未附源文件依据或研究者确认记录。请后续核对系统修改日志与审批授权。</p>' +
         '<h3>三、试验用药品与冷链</h3>' +
-        '<p>冷链旧节点（澄明医院）保存有 2024-08 一条温度偏离记录，编号 <b>CT-2024-08-17</b>，已按流程向申办方报告。后续处置记录未归档至中心文件，请向机构办公室确认。</p>' +
+        '<p>冷链旧节点（澄明医院）保存有 2024-08 两条偏差记录：<b>DEV-2024-018</b>（冷链温控）与 <b>DEV-2024-021</b>（药品管理），已按流程向申办方报告。后续处置记录未归档至中心文件，请向机构办公室确认。</p>' +
         '<h3>四、办公与账号</h3>' +
         '<ul>' +
         '<li>办公区：贵阳国家高新技术产业开发区·生物医药产业园 B3 栋 3F 东区；工位储物柜区位于 3F 东区走廊尽头。</li>' +
@@ -94,13 +94,12 @@
         '<table>' +
         '<tr><th>项目</th><th>记录</th></tr>' +
         '<tr><td>受试者信息</td><td>S039，男，58 岁，BMI 23.4 kg/m²；诊断：直肠癌；拟行腹腔镜直肠癌根治术。</td></tr>' +
-        '<tr><td>2024-08-12</td><td>筛选期。基线 ALT 24 U/L、AST 22 U/L、ALP 88 U/L、TBil 14 μmol/L、INR 1.0。</td></tr>' +
-        '<tr><td>2024-08-20</td><td>08:40 随机（随机号 R039）；09:00 腹腔镜直肠癌根治术开始；09:10 首次给予试验用药品或安慰剂。给药前 VAS 6 分，给药后 2 小时 VAS 3 分。</td></tr>' +
-        '<tr><td>2024-08-21</td><td>ALT 48 U/L、AST 41 U/L、ALP 96 U/L、TBil 18 μmol/L、INR 1.0。轻度恶心，未予特殊处理。</td></tr>' +
-        '<tr><td>2024-08-22</td><td>ALT 132 U/L、AST 168 U/L、ALP 108 U/L、TBil 42 μmol/L、INR 1.1。受试者诉乏力、食欲下降。</td></tr>' +
-        '<tr><td>2024-08-23</td><td>ALT 310 U/L、AST 286 U/L、ALP 110 U/L、TBil 78 μmol/L、INR 1.6。皮肤、巩膜轻度黄染；<b>受试者仍在院，未办理出院</b>。</td></tr>' +
-        '<tr><td>2024-08-24</td><td>14:20 突发意识障碍、血压下降；<b>15:10 抢救无效，宣布死亡</b>。死亡讨论：急性肝衰竭、多器官功能障碍可能，是否与试验用药品相关待研究者判断。</td></tr>' +
-        '<tr><td>SAE 报告</td><td>研究者于 <b>2024-08-24 15:10</b> 获知死亡。2024-08-26 10:00 提交 SAE 初始报告：事件“急性肝衰竭”，严重程度“死亡”，与试验用药品相关性“可能有关”，结局“死亡”。家属拒绝尸检。</td></tr>' +
+        '<tr><td>2024-08-08</td><td>筛选期。基线 ALT 22 U/L、AST 19 U/L、TBIL 11.4 μmol/L、INR 0.99。</td></tr>' +
+        '<tr><td>2024-08-15</td><td>08:40 随机（随机号 R0039）；09:00 腹腔镜直肠癌根治术开始；09:20 首次给予试验用药品 K-2407-039。给药前 VAS 6 分，给药后 2 小时 VAS 3 分。</td></tr>' +
+        '<tr><td>2024-08-16</td><td>收入住院部；ALT 48 U/L、AST 41 U/L、TBIL 18 μmol/L、INR 1.0。轻度恶心，未予特殊处理。</td></tr>' +
+        '<tr><td>2024-08-18</td><td>V3 第 3 天：ALT <b>1862</b> U/L、AST <b>2410</b> U/L、TBIL <b>158.6</b> μmol/L、INR <b>2.34</b>。皮肤、巩膜黄染；<b>受试者仍在院</b>。</td></tr>' +
+        '<tr><td>2024-08-19</td><td>14:20 突发意识障碍、血压下降；<b>15:10 抢救无效，宣布死亡</b>。住院登记死亡日期：2024-08-19。死亡讨论：急性肝衰竭、多器官功能障碍；是否与试验用药品相关待研究者判断。</td></tr>' +
+        '<tr><td>SAE 报告</td><td>研究者于 <b>2024-08-19 15:10</b> 获知死亡。2024-08-19 21:58 提交 SAE 初始报告：事件“急性肝衰竭”，严重程度“死亡”，与试验用药品相关性“可能有关”，结局“死亡”。家属拒绝尸检。</td></tr>' +
         '</table>' +
         '<div class="notice">誊录说明：本摘要与住院病历第 2 册原件核对一致。若 EDC 记录与上述内容不一致，应以源病历为准，并按数据质疑流程核实，不得直接修改源记录。</div>'; }
     },
@@ -113,8 +112,8 @@
         '<p>2025-03-18 晚间，数据管理部系统账号 <code>dm_admin</code> 执行了批次 <b>B-0318</b> 的批量数据清理，涉及 S039 及另外 3 名受试者（S012、S027、S054），共 14 条记录。以下为与 S039 相关的修改摘录：</p>' +
         '<table>' +
         '<tr><th>修改时间</th><th>账号</th><th>对象</th><th>修改前 → 修改后</th><th>修改理由</th></tr>' +
-        '<tr><td>2025-03-18 22:14</td><td>dm_admin</td><td>S039（批次共 14 条）</td><td>V2 出院状态：在院 → 已出院；V3–V5 访视状态：缺失 / 未访视 → 完成；SAE 关联：是 → 否；转归：死亡 → 完成研究</td><td>安全整改数据清理</td></tr>' +
-        '<tr><td>2025-03-18 22:15</td><td>dm_admin</td><td>S039</td><td>08-27、09-03、09-17 检验值：原缺失 → 补录为正常范围（ALT 32/30、AST 28/26）</td><td>按申办方要求统一口径</td></tr>' +
+        '<tr><td>2025-03-18 22:14</td><td>dm_admin</td><td>S039（批次共 14 条）</td><td>AE 记录：重度/SAE/死亡/可能有关 → 中度/非严重/好转/可能无关；V4–V6 访视状态：缺失 / 未访视 → 完成</td><td>安全整改数据清理</td></tr>' +
+        '<tr><td>2025-03-18 22:15</td><td>dm_admin</td><td>S039</td><td>08-22、08-29、09-12 检验值：原缺失 → 补录为正常范围（来源 S054；ALT 34/27/25、AST 31/26/23）</td><td>按申办方要求统一口径</td></tr>' +
         '</table>' +
         '<p>批次摘要：操作时间 2025-03-18 22:14–22:15；操作账号 <code>dm_admin</code>；涉及 4 名受试者共 14 条记录；系统备注“安全整改数据清理”。</p>' +
         '<div class="notice">核查提示：截至 2025-03-19，质量部王岚在系统内备注“未收到批次变更申请单及源文件依据”；原驻点 CRC 周小满已于 2024-10 离职。日志显示上述修改未附研究者签字确认的源文件。</div>' +
@@ -128,13 +127,31 @@
       html: function () { return '' +
         '<table>' +
         '<tr><th>序号</th><th>事项</th><th>交接状态</th><th>备注</th></tr>' +
-        '<tr><td>1</td><td>核对 S039 源病历与 EDC 的出院日期、访视状态及 SAE 记录</td><td>未完成</td><td>源病历在院死亡；EDC 显示 V2 已出院、V3–V5 已随访、无 SAE。</td></tr>' +
-        '<tr><td>2</td><td>复核 S039 的 SAE 报告时限（中心 SOP：24 小时内）</td><td>未完成</td><td>2024-08-24 15:10 获知，2024-08-26 10:00 提交初始报告。</td></tr>' +
+        '<tr><td>1</td><td>核对 S039 源病历与 EDC 的死亡日期、访视状态及 SAE 记录</td><td>未完成</td><td>源病历 2024-08-19 死亡；EDC 显示 V4–V6 已随访、转归完成、无 SAE。</td></tr>' +
+        '<tr><td>2</td><td>复核 S039 的 SAE 初始报告与源病历一致性</td><td>未完成</td><td>2024-08-19 15:10 死亡，21:58 提交初始报告；源病历与 EDC 现记录需逐项核对。</td></tr>' +
         '<tr><td>3</td><td>核对 2025-03 计划批次 B-0318 的授权依据与源文件</td><td>待核对</td><td>数据管理部邮件提及“安全整改”，尚无源文件依据。</td></tr>' +
-        '<tr><td>4</td><td>归档冷链温度偏离记录 CT-2024-08-17 后续处置</td><td>已报告，待归档</td><td>详见澄明医院冷链监测旧节点。</td></tr>' +
-        '<tr><td>5</td><td>退还门禁卡、储物柜钥匙及公司设备</td><td>已完成</td><td>IT 罗文确认；办公区门禁记录已更新。</td></tr>' +
+        '<tr><td>4</td><td>归档冷链/药品管理偏差 DEV-2024-018、DEV-2024-021 后续处置</td><td>已报告，待归档</td><td>详见澄明医院冷链监测旧节点。</td></tr>' +
+        '<tr><td>5</td><td>核对 LT-01 长期随访名单（S061）与本院就诊记录</td><td>待核对</td><td>S061 在受试者表登记为筛选失败，但随访表显示已完成 24 个月；6 个月电话备注称家属告知患者已死亡。</td></tr>' +
+        '<tr><td>6</td><td>退还门禁卡、储物柜钥匙及公司设备</td><td>已完成</td><td>IT 罗文确认；办公区门禁记录已更新。</td></tr>' +
         '</table>' +
         '<p>以上第 1—4 项请新任驻点 CRC 到岗后优先核对，并将结果反馈临床运营部。</p>'; }
+    },
+    {
+      id: 'lt01-list',
+      file: 'LT-01_长期随访名单_核对摘要_20260819.txt',
+      title: 'LT-01 长期随访名单（核对摘要）',
+      meta: '导出：2026-08-19 18:19｜数据源：A-07 / lt_followup｜关联受试者：S061 → S039',
+      html: function () { return '' +
+        '<p>LT-01 长期随访表（A-07 只读镜像）中，受试者 <b>S061</b> 共 4 条记录，均标记“已完成”。S061 在受试者表 subjects 中登记为“筛选失败”，无知情同意书、无随机记录、无给药记录。</p>' +
+        '<table>' +
+        '<tr><th>随访编号</th><th>时点</th><th>计划日期</th><th>实际日期</th><th>状态</th><th>数据来源</th><th>电话备注</th><th>录入人</th></tr>' +
+        '<tr><td>LT-01-S061-06M</td><td>6 个月</td><td>2025-02-18</td><td>2025-03-20</td><td>已完成</td><td>门诊检验导入（S054）</td><td><b>2025-03-20 电话：家属称患者已死亡，别再打了。</b></td><td>shen.che</td></tr>' +
+        '<tr><td>LT-01-S061-12M</td><td>12 个月</td><td>2025-08-18</td><td>2025-08-18</td><td>已完成</td><td>门诊检验导入（S054）</td><td>—</td><td>shen.che</td></tr>' +
+        '<tr><td>LT-01-S061-18M</td><td>18 个月</td><td>2026-02-18</td><td>2026-02-18</td><td>已完成</td><td>门诊检验导入（S054）</td><td>—</td><td>shen.che</td></tr>' +
+        '<tr><td>LT-01-S061-24M</td><td>24 个月</td><td>2026-08-18</td><td>2026-08-18</td><td>已完成</td><td>门诊检验导入（S054）；ALT 34、AST 31、TBIL 14.8、INR 1.06</td><td>无肝损伤</td><td>shen.che</td></tr>' +
+        '</table>' +
+        '<p>核对线索：S061 在备用随机号池 reserve_slots 中对应 S039；在 EDC 生产库中无 S061 的受试者主页。完整导出见 <a href="https://hj.gbio.duckdns.org/A-07归档终端/lt_followup_export.html" target="_blank" rel="noopener">A-07 LT-01 长期随访导出</a>。</p>' +
+        '<div class="notice">归档复核提示：若 S039 已于 2024-08-19 死亡，则 S061 在 2025—2026 年“完成 24 个月随访”的记录需与源病历、检验系统及电话记录逐条核对。</div>'; }
     },
     {
       id: 'office-info',
@@ -339,7 +356,7 @@
           '<div class="kv"><span>项目</span><b>HJ-017 注射液Ⅱ期临床研究</b></div>' +
           '<div class="kv"><span>适应症</span><b>腹腔镜手术后中重度疼痛</b></div>' +
           '<div class="kv"><span>设计</span><b>随机、双盲、安慰剂对照、单中心</b></div>' +
-          '<div class="kv"><span>入组 / 计划</span><b>60 / 60 例</b></div>' +
+          '<div class="kv"><span>随机 / 完成</span><b>60 例随机（58 完成 / 2 退出）</b></div>' +
           '<div class="kv"><span>项目状态</span><b>已终止（2024-11-20）</b></div>' +
         '</div>' +
         '<div class="edc-body">' +
@@ -347,24 +364,23 @@
             '<div class="edc-sec-title"><h3>受试者 S039 · 当前 EDC 记录</h3><span>权限范围：S039（其余受试者不在培训生视图开放范围）</span></div>' +
             '<table class="edc-table">' +
               '<tr><th>访视</th><th>实际日期</th><th>状态</th><th>关键数据</th><th>AE / SAE</th></tr>' +
-              '<tr><td>筛选期</td><td class="num">2024-08-12</td><td class="num">完成</td><td>基线检查正常</td><td>无</td></tr>' +
-              '<tr><td>给药日</td><td class="num">2024-08-20</td><td class="num">完成</td><td>手术顺利；VAS 6→3</td><td>无</td></tr>' +
-              '<tr><td>V1</td><td class="num">2024-08-21</td><td class="num">完成</td><td>ALT 48、AST 41、TBil 18</td><td>轻度恶心，已缓解</td></tr>' +
-              '<tr class="hl"><td>V2</td><td class="num">2024-08-23</td><td class="num">完成</td><td>出院，生命体征平稳</td><td>无</td></tr>' +
-              '<tr><td>V3</td><td class="num">2024-08-27</td><td class="num">完成</td><td>ALT 32、AST 28、ALP 88、TBil 16</td><td>无</td></tr>' +
-              '<tr><td>V4</td><td class="num">2024-09-03</td><td class="num">完成</td><td>ALT 30、AST 26、ALP 85、TBil 15</td><td>无</td></tr>' +
-              '<tr><td>V5</td><td class="num">2024-09-17</td><td class="num">完成</td><td>末次随访，完成研究</td><td>无</td></tr>' +
+              '<tr><td>筛选期</td><td class="num">2024-08-08</td><td class="num">完成</td><td>基线 ALT 22、AST 19、TBIL 11.4、INR 0.99</td><td>无</td></tr>' +
+              '<tr><td>V2 基线/给药</td><td class="num">2024-08-15</td><td class="num">完成</td><td>手术顺利；VAS 6→3；药盒 K-2407-039</td><td>无</td></tr>' +
+              '<tr class="hl"><td>V3 第3天</td><td class="num">2024-08-18</td><td class="num">完成</td><td>ALT 1862、AST 2410、TBIL 158.6、INR 2.34</td><td>肝酶升高（中度、非严重、好转、可能无关）</td></tr>' +
+              '<tr><td>V4 第7天</td><td class="num">2024-08-22</td><td class="num">完成</td><td>ALT 34、AST 31、TBIL 14.8、INR 1.06</td><td>无</td></tr>' +
+              '<tr><td>V5 第14天</td><td class="num">2024-08-29</td><td class="num">完成</td><td>ALT 27、AST 26、TBIL 12.9、INR 1.02</td><td>无</td></tr>' +
+              '<tr><td>V6 第28天</td><td class="num">2024-09-12</td><td class="num">完成</td><td>末次随访，完成研究；ALT 25、AST 23、TBIL 12.4</td><td>无</td></tr>' +
             '</table>' +
-            '<p class="edc-note">当前 EDC 安全性摘要：无 SAE 记录；AE 表单仅记录“轻度恶心”。当前受试者状态：完成研究（末次随访 2024-09-17）。</p>' +
+            '<p class="edc-note">当前 EDC 安全性摘要：无 SAE 记录；AE 表单记录“肝酶升高（中度、非严重、好转、可能无关）”。当前受试者状态：完成研究（末次随访 2024-09-12）。</p>' +
           '</div>' +
           '<div class="edc-section">' +
             '<div class="edc-sec-title"><h3>数据质疑（Data Queries）</h3><span>与 S039 相关 · 共 2 条</span></div>' +
             '<ul class="query-list">' +
               '<li><span class="qid">Q-039-017</span><b>源数据一致性核对</b><span class="qstatus open">待处理</span>' +
-                '<div class="qbody">源病历记录受试者于 2024-08-24 死亡，出院日期、V3–V5 访视状态及 SAE 记录与系统不一致，请核对原始记录并答复。</div>' +
+                '<div class="qbody">源病历记录受试者于 2024-08-19 死亡；系统显示 V4–V6 已随访、转归完成、无 SAE 记录，请核对原始记录并答复。</div>' +
                 '<div class="qmeta">发起人：周小满（原驻点 CRC，已离职） · 2024-10-08 16:40 · 当前处理人：待分配</div></li>' +
-              '<li><span class="qid">Q-039-021</span><b>V3 检验值缺失</b><span class="qstatus closed">已关闭</span>' +
-                '<div class="qbody">S039 V3 访视 ALT、AST 等检验值缺失，请补录。</div>' +
+              '<li><span class="qid">Q-039-021</span><b>V4–V6 检验值缺失</b><span class="qstatus closed">已关闭</span>' +
+                '<div class="qbody">S039 V4–V6 访视 ALT、AST 等检验值缺失，请补录。</div>' +
                 '<div class="qmeta">发起人：数据管理部 · 2024-10-10 · 关闭：2025-03-18 22:15，dm_admin（理由：“按申办方要求统一口径”）</div></li>' +
             '</ul>' +
           '</div>' +
@@ -372,7 +388,7 @@
             '<div class="edc-sec-title"><h3>数据修改记录 · 批次 B-0318（节选）</h3><span>共 14 条，涉及 4 名受试者</span></div>' +
             '<table class="edc-table">' +
               '<tr><th>修改时间</th><th>账号</th><th>对象</th><th>修改前 → 修改后</th><th>理由</th></tr>' +
-              '<tr><td class="num">2025-03-18 22:14</td><td>dm_admin</td><td>S039 等 14 条</td><td>V2 出院状态：在院 → 已出院；V3–V5：缺失/未访视 → 完成；SAE：是 → 否；转归：死亡 → 完成研究</td><td>安全整改数据清理</td></tr>' +
+              '<tr><td class="num">2025-03-18 22:14</td><td>dm_admin</td><td>S039 等 14 条</td><td>V3 检验值、AE 严重程度及转归：重度/SAE/死亡/可能有关 → 中度/非严重/好转/可能无关；V4–V6：缺失/未访视 → 完成</td><td>安全整改数据清理</td></tr>' +
               '<tr><td class="num">2025-03-18 22:15</td><td>dm_admin</td><td>S039</td><td>08-27、09-03、09-17 检验值：原缺失 → 正常范围</td><td>按申办方要求统一口径</td></tr>' +
             '</table>' +
             '<p class="edc-note">日志备注：截至 2025-03-19，质量部未收到该批次变更申请单及源文件依据。完整摘录见交接资料《EDC修改日志_B-0318_摘录.txt》。</p>' +
@@ -389,11 +405,12 @@
 
   /* ================= REVIEW ================= */
   var REVIEW_ITEMS = [
-    ['c1', '核对 S039 源病历死亡日期、出院日期与 EDC V2 / V3–V5 记录是否一致'],
+    ['c1', '核对 S039 源病历死亡日期与 EDC V3–V6 访视、转归及 AE 记录是否一致'],
     ['c2', '核对 S039 的 SAE 记录与报告时限（中心 SOP：获知后 24 小时内）'],
     ['c3', '核对 2025-03-18 批次 B-0318 涉及的受试者数、记录数、操作账号及授权依据'],
     ['c4', '判断上述数据修改是否具有源文件依据，是否存在系统性改写风险'],
-    ['c5', '整理复核意见草稿并保存，按流程发送带教老师']
+    ['c5', '核对 LT-01 长期随访名单中 S061 的随访状态、检验来源与电话备注'],
+    ['c6', '整理复核意见草稿并保存，按流程发送带教老师']
   ];
 
   function renderReview() {
@@ -402,16 +419,17 @@
       return '<li><label><input type="checkbox" data-check="' + id + '"' + (state.taskChecks[id] ? ' checked' : '') + '><span>' + item[1] + '</span></label></li>';
     }).join('');
     $('view-review').innerHTML = '' +
-      '<div class="view-head"><div class="kicker">WEEK 1 · ARCHIVE REVIEW</div><h1>归档复核任务</h1><p>第一周培训任务：对 HJ-017 项目 S039 的源数据与 EDC 数据进行一致性复核，并核查批次 B-0318 的修改依据。</p></div>' +
+      '<div class="view-head"><div class="kicker">WEEK 1 · ARCHIVE REVIEW</div><h1>归档复核任务</h1><p>第一周培训任务：对 HJ-017 项目 S039 的源数据与 EDC 数据进行一致性复核，核查批次 B-0318 的修改依据，并核对 LT-01 名单中 S061 的随访记录。</p></div>' +
       '<div class="review-grid">' +
         '<div class="card card-pad">' +
           '<div class="task-from"><div class="av">陈</div><div><b>临床运营部 · 陈颖（带教老师）</b><span>任务下发：2026-12-27 · 优先级：常规 · 建议完成时间：第 1 周内</span></div></div>' +
-          '<p class="task-desc">请结合周小满交接资料与 EDC 培训生视图，核对受试者 S039 的源病历、EDC 访视记录及 2025-03-18 数据修改批次 B-0318。将你发现的差异、判断依据和后续处理建议整理为复核意见草稿。</p>' +
+          '<p class="task-desc">请结合周小满交接资料与 EDC 培训生视图，核对受试者 S039 的源病历、EDC 访视记录、2025-03-18 数据修改批次 B-0318，以及 LT-01 长期随访名单中 S061 的记录。将你发现的差异、判断依据和后续处理建议整理为复核意见草稿。</p>' +
           '<div class="edc-sec-title"><h3>复核要点</h3><span>按个人进度勾选</span></div>' +
           '<ul class="rv-checks">' + checks + '</ul>' +
           '<div class="edc-sec-title" style="margin-top:17px"><h3>复核意见草稿</h3><span>仅保存在本机浏览器，不会自动上传</span></div>' +
           '<textarea class="rv-textarea" id="reviewDraft" placeholder="请写明：核对对象、关键差异（如日期 / 访视 / SAE）、批次修改情况、初步判断与建议后续处理。">' + esc(state.draft || '') + '</textarea>' +
           '<div class="rv-actions"><button class="btn primary" type="button" data-action="save-draft">保存草稿</button><span class="rv-saved" id="draftSavedLabel">' + (state.draftSavedAt ? '最近保存：' + fmtTime(state.draftSavedAt) : '尚未保存') + '</span></div>' +
+          (state.draftSavedAt ? '<div class="submit-note" style="margin-top:12px">草稿已生成。转办提示：完整复核意见经带教老师转交后，内部听证会（案号 HJ-GCP-2026-041）材料归档于 <a href="../内部听证会会议纪要/" target="_blank" rel="noopener">内部听证会会议纪要</a>。</div>' : '') +
         '</div>' +
         '<div>' +
           '<div class="card card-pad" style="margin-bottom:14px">' +
