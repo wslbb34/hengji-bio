@@ -3,7 +3,7 @@
 from pathlib import Path
 import sys, shutil, urllib.request, urllib.parse
 
-RAW = 'https://raw.githubusercontent.com/wslbb34/gybiomed-observer/c321dc5009d82e18558fceab8d63f7d50211d518/'
+RAW = 'https://raw.githubusercontent.com/wslbb34/gybiomed-observer/source-20261227/'
 
 def fetch_bytes(rel: str) -> bytes:
     url = RAW + urllib.parse.quote(rel, safe='/')
@@ -93,6 +93,13 @@ def main() -> None:
     write(site / 'EDC/index.html', transform_edc(fetch_text('EDC/index.html')))
     write(site / 'A-07归档终端/index.html', transform_a07(fetch_text('A-07归档终端/index.html')))
     write(site / 'EDC协作门户/index.html', fetch_text('EDC协作门户/index.html'))
+    write(site / '办公区实景/nvr_index.html', fetch_text('衡济生物官网/办公区实景/nvr_index.html'))
+    write(site / '办公区实景/归档环境/index.html', fetch_text('衡济生物官网/办公区实景/归档环境/index.html'))
+    write(site / '办公区实景/归档环境/B0_配制与发放台账_202408.html', fetch_text('衡济生物官网/办公区实景/归档环境/B0_配制与发放台账_202408.html'))
+    write(site / '补充核查报告/index.html', fetch_text('衡济生物官网/补充核查报告/index.html'))
+    write(site / '内部听证会会议纪要/index.html', fetch_text('衡济生物官网/内部听证会会议纪要/index.html'))
+    write(site / 'HJ-017-B暂停使用与召回通知/index.html', fetch_text('衡济生物官网/HJ-017-B暂停使用与召回通知/index.html'))
+    write(site / 'A-07归档终端/lt_followup_export.html', fetch_text('A-07归档终端/lt_followup_export.html'))
     write(site / 'CNAME', 'hj.gbio.duckdns.org\n')
     write(site / '.nojekyll', '')
     write(site / 'robots.txt', 'User-agent: *\nDisallow: /\n')
