@@ -1,0 +1,51 @@
+name: Apply nested-key company build files
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/apply_nested_trigger.txt'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apply-nested-company
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download updated build script and portal JS
+        run: |
+          python3 - <<'PY'
+          import hashlib, urllib.request
+          from pathlib import Path
+          items = [
+              ('tools/build_site.py', 'https://temp.sh/CVNhK/0_build_company.py', 8055, 'PLACEHOLDER_BUILD_SHA'),
+              ('tools/site_custom/assets/portal/portal.js', 'https://temp.sh/niZYe/1_assets__portal__portal.js', 48158, 'PLACEHOLDER_JS_SHA'),
+          ]
+          for rel, url, size, sha in items:
+              req = urllib.request.Request(url, data=b'', headers={'User-Agent': 'Mozilla/5.0'})
+              raw = urllib.request.urlopen(req, timeout=180).read()
+              assert len(raw) == size, (rel, len(raw))
+              assert hashlib.sha256(raw).hexdigest() == sha, rel
+              p = Path(rel); p.parent.mkdir(parents=True, exist_ok=True); p.write_bytes(raw)
+              print('OK', rel, len(raw))
+          PY
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Update nested-key company build files"
+            git push origin HEAD:main
+          fi
