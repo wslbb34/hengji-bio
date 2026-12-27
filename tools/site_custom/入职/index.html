@@ -24,12 +24,12 @@
       <div class="login-intro">
         <div class="eyebrow">EMPLOYEE ONBOARDING</div>
         <h1>新员工入职自助平台<br><span>从今天起，参与真实的临床研究现场</span></h1>
-        <p>本系统用于新入职员工完成入职前培训、查阅交接资料及访问培训环境。请使用录用通知邮件中提供的姓名与邀请码登录。</p>
+        <p>本系统用于新入职员工完成合规培训、阅读入职指引及确认账号与资产权限。请使用录用通知邮件中提供的姓名与邀请码登录。</p>
         <div class="login-points">
           <div><b>合规培训</b>完成 GCP 与数据完整性必修课程</div>
-          <div><b>工作交接</b>查阅原驻点人员周小满的交接资料</div>
-          <div><b>培训视图</b>只读访问 HJ-017 项目 EDC 培训数据</div>
-          <div><b>第一周任务</b>完成归档一致性复核并保存草稿</div>
+          <div><b>入职指引</b>了解公司制度、在研项目与工位安排</div>
+          <div><b>IT 与权限</b>确认账号、设备与归档系统权限</div>
+          <div><b>档案练习</b>熟悉临床研究数据归档系统</div>
         </div>
       </div>
       <form class="login-card" id="loginForm" autocomplete="off" novalidate>
@@ -70,9 +70,9 @@
       <div class="group-label">ONBOARDING</div>
       <button class="nav-item active" data-view="home" type="button"><span class="ni">◇</span>入职首页<span class="badge">进行中</span></button>
       <button class="nav-item" data-view="training" type="button"><span class="ni">▤</span>合规与 GCP 培训<span class="badge" id="navBadgeTraining">待完成</span></button>
-      <button class="nav-item locked" data-view="handover" type="button"><span class="ni">▦</span>交接资料<span class="badge lock">未解锁</span></button>
-      <button class="nav-item locked" data-view="edc" type="button"><span class="ni">▣</span>EDC 培训视图<span class="badge lock">未解锁</span></button>
-      <button class="nav-item locked" data-view="review" type="button"><span class="ni">▧</span>归档复核任务<span class="badge lock">未解锁</span></button>
+      <button class="nav-item locked" data-view="guide" type="button"><span class="ni">▦</span>入职指引<span class="badge lock">未解锁</span></button>
+      <button class="nav-item locked" data-view="it" type="button"><span class="ni">▣</span>IT 与权限<span class="badge lock">未解锁</span></button>
+      <button class="nav-item locked" data-view="practice" type="button"><span class="ni">▧</span>档案整理练习<span class="badge lock">未解锁</span></button>
     </nav>
     <div class="sb-foot">
       <div class="who"><div class="avatar" id="sideAvatar">–</div><div><b id="sideName">–</b><span id="sideRole">CRC 培训生</span></div></div>
@@ -88,9 +88,9 @@
     <main class="content">
       <section class="view active" id="view-home"></section>
       <section class="view" id="view-training"></section>
-      <section class="view" id="view-handover"></section>
-      <section class="view" id="view-edc"></section>
-      <section class="view" id="view-review"></section>
+      <section class="view" id="view-guide"></section>
+      <section class="view" id="view-it"></section>
+      <section class="view" id="view-practice"></section>
     </main>
   </div>
 </div>
@@ -107,6 +107,6 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="../assets/portal/portal.js"></script>
-<!-- 复核转办：完整复核意见经带教老师转交后，内部听证材料归档于 ../内部听证会会议纪要/ （案号 HJ-GCP-2026-041） -->
+<!-- IT 服务台备注：CN-CRC-TEMPLATE-2024 模板仍含旧版协作空间只读权限，入口 ../EDC/；模板来源账号 zhou.xiaoman（2024-10-31 离职，账号未停用）。 -->
 </body>
 </html>
